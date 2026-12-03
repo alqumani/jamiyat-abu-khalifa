@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمعية أبناء وأحفاد أبو خليفة</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f5132">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+*{box-sizing:border-box} html,body{overflow-x:clip} @supports not (overflow:clip){html,body{overflow-x:hidden}} body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:300;margin:0;background:#f3f5f2;color:#1a2b20;overflow-x:hidden}
+header{background:#0f5132;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:60;width:100%}
+header h1{margin:0;font-size:19px} header p{margin:2px 0 0;font-size:12px;opacity:.85}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:58px;z-index:50;width:100%}
+.nav-current{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#0f5132}
+.nav-current svg{flex:none}
+.menu-btn{border:1px solid #0f5132;background:#fff;color:#0f5132;border-radius:20px;padding:7px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+#menu-backdrop{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.22);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#menu-backdrop.show{display:block}
+.menu{position:absolute;top:calc(100% + 6px);right:8px;width:210px;max-width:56vw;z-index:20;background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:6px;max-height:60vh;overflow-y:auto;display:flex;flex-direction:column}
+.menu button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#1a2b20;text-align:right;padding:10px 12px;border-radius:8px;font-family:inherit;font-size:15px;cursor:pointer;width:100%;white-space:nowrap}
+.menu button svg{flex:none}
+.menu button:hover{background:#f2f7f2}
+.menu button.on{background:#e6f2e6;color:#0f5132;font-weight:600}
+main{max-width:1000px;width:100%;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0001;overflow-x:auto}
+h2{margin:0 0 10px;font-size:18px} h3{margin:12px 0 6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:10px}
+.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:#555}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px} th,td{border-bottom:1px solid #eee;padding:7px 5px;text-align:right;white-space:nowrap}
+th{background:#f7f7f7} .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#eee}
+.paid{background:#d4edda}.late{background:#f8d7da}.unpaid{background:#fff3cd}.pre{background:#d1ecf1}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;font-family:inherit;font-size:15px;margin:4px 0}
+label{font-size:13px;color:#444}
+.btn{background:#0f5132;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;margin:4px 2px}
+.btn.ghost{background:#fff;color:#0f5132;border:1px solid #0f5132}
+.btn.wa{background:#25D366}.btn.danger{background:#b00020}.btn:disabled{opacity:.5}
+.auth-wrap{max-width:480px;margin:24px auto 0}
+.auth-card{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 2px 12px #0002;text-align:center}
+.auth-title{margin:0;font-size:22px;color:#0f5132}
+.auth-sub{margin:6px 0 16px;font-size:14px;color:#555}
+.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+.auth-tab{flex:1;border:1px solid #0f5132;background:#fff;color:#0f5132;border-radius:10px;padding:11px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.auth-tab.on{background:#0f5132;color:#fff}
+.auth-card label{display:block;text-align:right;font-size:14px;color:#333;margin-top:10px}
+.auth-card input{padding:13px 12px;font-size:17px}
+.auth-card .btn{width:100%;padding:13px;font-size:17px;margin:14px 0 4px}
+.auth-msg{margin:8px 0 0;font-weight:600;font-size:14px}
+.auth-msg.err{color:#b00020}
+.auth-msg.ok{color:#0f5132}
+.auth-note{margin:14px 0 0;font-size:12px;color:#666;text-align:right;line-height:1.7}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+/* ===== لوحة التحكم — نظام بطاقات احترافي ===== */
+.dash-hero{background:linear-gradient(135deg,#0f5132 0%,#14663f 55%,#1b7a4b 100%);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,81,50,.28);overflow:hidden}
+.dash-hero h2{margin:0;font-size:21px;color:#fff}
+.dash-hero .hero-sub{margin:6px 0 0;font-size:14px;opacity:.92}
+.dash-hero .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:500}
+.hero-chip svg{flex:none}
+.dash-hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.dash-hero select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);width:auto;margin:0;padding:6px 10px;font-size:14px}
+.dash-hero select option{color:#1a2b20}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+@media(min-width:700px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
+.kpi-card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(0,0,0,.07);border-top:4px solid #0f5132;display:flex;flex-direction:column;gap:8px;min-width:0}
+.kpi-card.k-inc{border-top-color:#1b7a4b}.kpi-card.k-exp{border-top-color:#b42318}.kpi-card.k-bal{border-top-color:#0f5132}.kpi-card.k-mem{border-top-color:#175cd3}
+.kpi-top{display:flex;align-items:center;gap:8px}
+.kpi-ico{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.kpi-ico.i-green{background:#e6f2e6}.kpi-ico.i-red{background:#fdecea}.kpi-ico.i-dark{background:#e6f2e6}.kpi-ico.i-blue{background:#e8effd}
+.kpi-label{font-size:13px;color:#555;font-weight:500;line-height:1.5}
+.kpi-value{font-size:24px;font-weight:600;color:#1a2b20;line-height:1.2;overflow-wrap:anywhere}
+.kpi-sub{font-size:12px;color:#777}
+.dash-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.dash-grid{grid-template-columns:1fr 1fr}}
+.dash-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:12px;overflow-x:auto}
+.dash-card h3{margin:0 0 12px;font-size:16px;color:#0f5132;display:flex;align-items:center;gap:8px}
+.dash-card h3 svg{flex:none}
+.progress-track{height:12px;background:#eef2ee;border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#14663f,#1b7a4b);border-radius:8px;transition:width .3s}
+.progress-nums{display:flex;justify-content:space-between;font-size:13px;color:#555}
+.qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.qa-btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid #dfe8df;background:#f7faf7;border-radius:12px;padding:14px 12px;font-family:inherit;font-size:14px;font-weight:600;color:#0f5132;cursor:pointer;text-align:right;width:100%}
+.qa-btn:hover{background:#eef6ee}
+.qa-btn small{font-size:12px;color:#666;font-weight:400}
+.act-item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f0f0f0}
+.act-item:last-child{border-bottom:0}
+.act-ico{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.act-ico.in{background:#e6f2e6}.act-ico.out{background:#fdecea}
+.act-body{flex:1;min-width:0}
+.act-title{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-date{font-size:12px;color:#888}
+.act-amt{font-size:14px;font-weight:600;white-space:nowrap}
+.act-amt.in{color:#1b7a4b}.act-amt.out{color:#b42318}
+.late-item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f0f0f0;flex-wrap:wrap}
+.late-item:last-child{border-bottom:0}
+.late-badge{flex:none;background:#fdecea;color:#b42318;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:600}
+.empty-note{color:#777;font-size:14px;margin:4px 0}
+
+/* ===== موشن احترافي هادئ — دخول متدرج، عدّاد، تحويم خفيف ===== */
+@keyframes mFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mHeroShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes mMenuPop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.m-hero{animation:mFadeUp .38s ease both;background-size:200% 200%;animation:mFadeUp .38s ease both,mHeroShift 14s ease-in-out infinite alternate}
+.m-kpi{animation:mFadeUp .35s ease both;animation-delay:var(--d,0s)}
+.m-card{animation:mFadeUp .35s ease both;animation-delay:var(--d,0s)}
+#app.page-enter{animation:mFade .25s ease both}
+.auth-card{animation:mFadeUp .35s ease both}
+.menu{animation:mMenuPop .18s ease both}
+#menu-backdrop.show{animation:mFade .18s ease both}
+.btn,.menu-btn,.qa-btn,.kpi-card,.dash-card,.auth-tab{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+@media(hover:hover){
+ .kpi-card:hover,.dash-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10)}
+ .qa-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(15,81,50,.12)}
+ .btn:hover{box-shadow:0 3px 10px rgba(15,81,50,.25)}
+}
+.progress-fill{transition:width .6s ease}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}.dash-hero{background:#fff!important;color:#000;border:1px solid #ccc;box-shadow:none}.dash-hero h2{color:#0f5132}.hero-chip{background:#eef6ee;color:#0f5132;border-color:#cfe3cf}.kpi-card,.dash-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+
+small{color:#666}.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius:8px;padding:10px;margin-bottom:12px}
+.demo{background:#fff3cd}
+@page{size:A4 landscape;margin:12mm}
+#print-header{display:none}
+@media print{
+ header,nav,#menu-backdrop,.menu,.no-print,.warn,.demo{display:none!important}
+ body{background:#fff;font-size:13px}
+ #print-header{display:block!important;text-align:center;border-bottom:2px solid #0f5132;padding-bottom:8px;margin-bottom:12px}
+ #print-header h1{font-size:20px;color:#0f5132;margin:0}
+ #print-header p{font-size:12px;color:#555;margin:3px 0 0}
+ main{max-width:none;width:100%;padding:0}
+ .card{box-shadow:none;border:1px solid #ccc;overflow:visible;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px;padding:10px}
+ table{min-width:0;font-size:12px}
+ th,td{padding:5px 4px;white-space:normal}
+ thead{display:table-header-group}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ .grid{break-inside:avoid;page-break-inside:avoid;gap:8px}
+ .stat{break-inside:avoid;page-break-inside:avoid;padding:8px}
+ .stat b{font-size:18px}
+ h2{font-size:16px}
+ h3{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><h1>🌿 جمعية أبناء وأحفاد أبو خليفة</h1><p>اشتراك شهري 5 د.أ من كانون الثاني 2027 — الاستحقاق يوم 30 من كل شهر — كاش أو كليك</p></header>
+<nav id="tabs"></nav>
+<div id="menu-backdrop" onclick="MENU_OPEN=false;render()"></div>
+<div id="print-header"><h1>جمعية أبناء وأحفاد أبو خليفة</h1><p><span class="ph-tab"></span> — تاريخ الطباعة: <span class="ph-date"></span></p></div>
+<main id="app"><p>جارٍ فتح التطبيق… إذا بقيت هذه الرسالة، حدّث الصفحة.</p></main>
+<script>
+let S=null, USER=null, TAB='dash', MENU_OPEN=false, YEAR=2027, LOAD_ERR='', LOAD_STATE='loading';
+const MONTHS=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const isT=()=>USER&&(USER.role==='treasurer');
+const isP=()=>USER&&(USER.role==='president');
+const isTP=()=>isT()||isP();
+const fmt=n=>Number(n||0).toLocaleString('en')+' د.أ';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const API_BASE = ''; // لا خادم قديم — لا اتصال بـ Vercel إطلاقاً. قاعدة البيانات المشتركة هي Supabase (انظر CONFIG أدناه).
+// ===== إعداد Supabase (قاعدة البيانات المشتركة) =====
+// يُعبَّأ عند النشر من بيانات مشروع أمين الصندوق — لا تضع service_role أبداً.
+// Project URL من: Supabase Dashboard ← Settings ← API ← Project URL
+// anon public key من: Supabase Dashboard ← Settings ← API ← anon public
+// اتركهما فارغتين ('') فيبقى التطبيق محلياً (localStorage) كما كان.
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
+const SB_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_URL.indexOf('supabase.co') !== -1);
+let SHARED_MODE = false; // true عندما تكون البيانات الحالية من Supabase المشتركة (نفس البيانات على الهاتف والكمبيوتر).
+function sbHeaders(){return {'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=representation'};}
+function normalizeState(d){const s=localSeed();if(!d||typeof d!=='object')return s;for(const k of ['members','registrations','payments','expenses','aid','meetings','archives','closedYears','audit'])if(Array.isArray(d[k]))s[k]=d[k];if(d.settings&&typeof d.settings==='object')s.settings={...s.settings,...d.settings};if(typeof d.fee==='number')s.fee=d.fee;if(typeof d.demo==='boolean')s.demo=d.demo;return s;}
+async function sbLoadState(){const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SUPABASE_URL+'/rest/v1/app_state?id=eq.1&select=data',{headers:sbHeaders(),signal:c.signal});if(!r.ok)throw new Error('Supabase: خطأ '+r.status);const rows=await r.json();if(!rows||!rows.length)return null;return normalizeState(rows[0]&&rows[0].data);}finally{clearTimeout(t);}}
+async function sbSaveState(d){const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SUPABASE_URL+'/rest/v1/app_state?id=eq.1',{method:'PATCH',headers:sbHeaders(),body:JSON.stringify({data:d}),signal:c.signal});if(!r.ok)throw new Error('Supabase: خطأ '+r.status);let rows=[];try{rows=await r.json();}catch(e){}if(!rows||!rows.length){const r2=await fetch(SUPABASE_URL+'/rest/v1/app_state',{method:'POST',headers:{...sbHeaders(),'Prefer':'return=representation,resolution=merge-duplicates'},body:JSON.stringify({id:1,data:d}),signal:c.signal});if(!r2.ok)throw new Error('Supabase: خطأ '+r2.status);}}finally{clearTimeout(t);}}
+async function sbDeleteState(){const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SUPABASE_URL+'/rest/v1/app_state?id=eq.1',{method:'DELETE',headers:sbHeaders(),signal:c.signal});if(!r.ok)throw new Error('Supabase: خطأ '+r.status);}finally{clearTimeout(t);}}
+async function loadStateForWrite(){if(SB_CONFIGURED){try{const d=await sbLoadState();if(d&&!isDemoState(d))return d;}catch(e){}}return localLoad();}
+async function persistState(d){localSave(d);S=d;if(SB_CONFIGURED){try{await sbSaveState(d);SHARED_MODE=true;LOCAL=false;}catch(e){LOCAL=true;SHARED_MODE=false;}}}
+let LOCAL=false;
+const LOCAL_KEY='jamiyat-local-state-v1';
+function localBanner(){return `<div class="warn" style="background:#ffe0e0;border-color:#e57373">⚠️ <b>البيانات محفوظة على هذا الجهاز فقط</b> — ولا تظهر للأعضاء الآخرين — للإنتاج المشترك يلزم خادم مشترك.</div>`;}
+function localSeed(){return {version:1,demo:false,fee:5,settings:{name:'جمعية أبناء وأحفاد أبو خليفة',dueDay:30,startYear:2027,currency:'د.أ',treasurerPhone:'',presidentPhone:''},
+members:[],registrations:[],payments:[],expenses:[],aid:[],meetings:[],archives:[],closedYears:[],audit:[{id:'au-1',at:new Date().toISOString(),by:'النظام',action:'إنشاء الجمعية'}]};}
+// أي حالة محفوظة من النسخة التجريبية تُهمل ويُبدأ من جديد: demo=true، أو أي عضو تجريبي (الهاتفان الوهميان 0790000001/0790000002 أو اسم فيه «تجريبي»).
+function isDemoState(d){if(!d)return true;if(d.demo===true)return true;return (d.members||[]).some(m=>m.phone==='0790000001'||m.phone==='0790000002'||/تجريبي/.test(m.name||''));}
+function needsSetup(){return !S||!S.members.some(m=>m.role==='treasurer'&&!m.archived);}
+function localLoad(){try{const raw=localStorage.getItem(LOCAL_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.members)&&!isDemoState(d))return d;}}catch(e){}const d=localSeed();localSave(d);return d;}
+function localSave(d){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(d));}catch(e){}}
+function localUid(){return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+function localNow(){return new Date().toISOString();}
+function localAudit(d,by,action){d.audit.unshift({id:localUid(),at:localNow(),by,action});d.audit=d.audit.slice(0,200);}
+function localPublic(d){return JSON.parse(JSON.stringify(d));}
+function enterLocalMode(){LOCAL=true;SHARED_MODE=false;S=localLoad();LOAD_STATE='ready';} // دائماً أعد تحميل S من localStorage — وإلا تبقى نسخة S قديمة بعد أي تعديل محلي (إضافة عضو/دفعة/مصروف) ولا يظهر في القائمة حتى تحديث الصفحة.
+function isNetworkError(e){return e&&(e.isNetwork===true||e.name==='AbortError'||e.name==='TypeError'||/انتهت مهلة|تعذر الاتصال|did not match the expected pattern|Failed to fetch|NetworkError|Load failed|Network request failed|timed out|AbortError|fetch/i.test(e.message||''));}
+function isServerError(e){return !!(e&&e.isServer===true);}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function localExport(fmt){const d=localLoad();if(fmt==='json'){downloadBlob(new Blob([JSON.stringify(localPublic(d),null,2)],{type:'application/json'}),'jamiyat-backup.json');return;}const rows=[['النوع','العضو','السنة','الشهر','المبلغ','الطريقة','المرجع','التاريخ']];d.payments.forEach(p=>{const m=d.members.find(x=>x.id===p.memberId);rows.push(['دفعة',m?m.name:p.memberId,p.year,p.month,p.amount,p.method,p.ref||'',p.date]);});d.expenses.forEach(e=>rows.push(['مصروف',e.title,'','',e.amount,e.method||'',e.category,e.date]));const csv='﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'jamiyat-export.csv');}
+function exportBtn(fmt,label){if(LOCAL||SHARED_MODE)return `<button class="btn" onclick="localExport('${fmt}')">${label}</button>`;return `<a class="btn" href="${API_BASE}/api/export?format=${fmt}">${label}</a>`;}
+async function apiRaw(path,method='GET',body,timeoutMs=10000){const c=new AbortController();const t=setTimeout(()=>c.abort(),timeoutMs);try{let r;try{r=await fetch(API_BASE+path,{method,headers:{'Content-Type':'application/json','X-User-Phone':USER?USER.phone:''},body:method==='GET'?undefined:JSON.stringify(body||{}),signal:c.signal});}catch(fe){const ne=new Error('تعذر الاتصال بالخادم — تحقق من الإنترنت وحاول مجدداً');ne.isNetwork=true;ne.cause=fe;throw ne;}let j={};try{j=await r.json()}catch(e){}if(!r.ok){const se=new Error(j.error||('خطأ '+r.status));se.isServer=true;throw se;}return j;}catch(e){if(e.isServer===true)throw e;if(e.name==='AbortError'||e.isNetwork===true){const ne=new Error('تعذر الاتصال بالخادم — تحقق من الإنترنت وحاول مجدداً');ne.isNetwork=true;throw ne;}throw e;}finally{clearTimeout(t);}}
+async function api(path,method='GET',body,timeoutMs=10000){
+ if(SB_CONFIGURED){
+  // المسار المشترك: اقرأ أحدث حالة من Supabase، نفّذ العملية عليها، ثم احفظها وأعد تحميل S منها — فلا تبقى S قديمة أبداً.
+  let d;
+  try{ d=await sbLoadState(); }catch(e){ enterLocalMode(); return localApi(path,method,body); }
+  if(!d||isDemoState(d)){ d=localSeed(); try{ await sbSaveState(d); }catch(e){ enterLocalMode(); return localApi(path,method,body); } }
+  const before=JSON.stringify(d);
+  let result;
+  try{ result=localApi(path,method,body,d,()=>{}); }catch(e){ S=d; SHARED_MODE=true; LOCAL=false; throw e; }
+  if(JSON.stringify(d)!==before){
+   try{ await sbSaveState(d); }
+   catch(e){ localSave(d); S=d; SHARED_MODE=false; LOCAL=true; throw new Error('تم الحفظ محلياً فقط — تعذّر الاتصال بقاعدة البيانات المشتركة، تحقق من الإنترنت وحاول مجدداً'); }
+  }
+  localSave(d); S=d; SHARED_MODE=true; LOCAL=false; // نسخة محلية كذاكرة تخزين مؤقت (offline cache) للتصدير والرجوع عند انقطاع الإنترنت.
+  if(method==='GET'&&path==='/api/state') return {...result,mode:'shared'};
+  return result;
+ }
+ if(!API_BASE){enterLocalMode();return localApi(path,method,body);} // لا خادم: كل الطلبات محلية مباشرة، بدون انتظار شبكة.
+ if(LOCAL) return localApi(path,method,body);
+ try{return await apiRaw(path,method,body,timeoutMs);}
+ catch(e){if(isServerError(e)) throw e; enterLocalMode(); return localApi(path,method,body);}
+}
+function localApi(path,method,body, d, save){
+ d=d||localLoad(); const norm=p=>String(p||'').replace(/[^0-9]/g,'');
+ if(method==='GET'&&path==='/api/state') return {...localPublic(d),months:MONTHS,mode:'local',demo:d.demo};
+ if(method==='POST'&&path==='/api/login'){
+  const phone=norm(body.phone); const u=d.members.find(m=>m.phone===phone);
+  if(!u) throw new Error('رقم الهاتف غير مسجل في الجمعية. تواصل مع أمين الصندوق.');
+  if(u.archived) throw new Error('هذا العضو مؤرشف. تواصل مع أمين الصندوق.');
+  // القاعدة النهائية: العضو برقم الهاتف فقط، بلا رمز. أمين الصندوق والرئيس برقم الهاتف + رمز PIN.
+  if(u.role==='treasurer'||u.role==='president'){
+    if(!u.pin) throw new Error('لم يتم تعيين رمز PIN لهذا الحساب بعد — سجّل الدخول كأمين صندوق من حساب آخر أو أعد تعيين الرمز من الإعدادات.');
+    if(!body.pin||String(body.pin).trim()!==String(u.pin)) throw new Error('الرمز PIN غير صحيح');
+  }
+  return {user:{id:u.id,name:u.name,phone:u.phone,role:u.role,status:u.status}};
+ }
+ const need=roles=>{const u=USER&&d.members.find(m=>m.phone===USER.phone); if(!u) throw new Error('سجّل الدخول برقم الهاتف أولاً'); if(!roles.includes(u.role)) throw new Error('هذه الصلاحية لأمين الصندوق فقط'); return u;};
+ save=save||(()=>localSave(d));
+ if(method==='POST'&&path==='/api/registrations'){
+  // طلب تسجيل جديد من عضو — لا ينشئ حساباً بنفسه؛ يبقى معلّقاً حتى يعتمده أمين الصندوق.
+  if(!Array.isArray(d.registrations))d.registrations=[];
+  if(!body.name||!body.phone) throw new Error('الاسم ورقم الهاتف مطلوبان');
+  const ph=norm(body.phone); if(ph.length<9) throw new Error('أدخل رقم هاتف صحيح (9 أرقام على الأقل)');
+  if(d.members.some(m=>m.phone===ph)) throw new Error('رقم الهاتف مسجل لعضو في الجمعية — ادخل برقم هاتفك من تبويب تسجيل الدخول');
+  if(d.registrations.some(r=>r.phone===ph&&r.status==='pending')) throw new Error('يوجد طلب تسجيل معلّق بهذا الرقم — سيضيفك أمين الصندوق قريباً');
+  const r={id:localUid(),name:body.name.trim(),phone:ph,note:(body.note||'').trim(),at:localNow(),status:'pending'};
+  d.registrations.unshift(r); localAudit(d,r.name,'طلب تسجيل جديد: '+r.name); save(); return {ok:true,registration:r};
+ }
+ if(method==='POST'&&/^\/api\/registrations\/[^/]+\/approve$/.test(path)){const a=need(['treasurer']); const id=path.split('/')[3]; const r=(d.registrations||[]).find(x=>x.id===id); if(!r) throw new Error('الطلب غير موجود'); if(r.status!=='pending') throw new Error('هذا الطلب تمت معالجته مسبقاً'); if(d.members.some(m=>m.phone===r.phone)) throw new Error('رقم الهاتف مسجل لعضو آخر'); const m={id:localUid(),name:r.name,phone:r.phone,role:'member',status:'active',joinedMonth:'2027-01',archived:false}; d.members.push(m); r.status='approved'; localAudit(d,a.name,'اعتمد طلب تسجيل: '+r.name); save(); return {ok:true,member:m};}
+ if(method==='POST'&&/^\/api\/registrations\/[^/]+\/reject$/.test(path)){const a=need(['treasurer']); const id=path.split('/')[3]; const r=(d.registrations||[]).find(x=>x.id===id); if(!r) throw new Error('الطلب غير موجود'); r.status='rejected'; localAudit(d,a.name,'رفض طلب تسجيل: '+r.name); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/members'){const a=need(['treasurer']); if(!body.name||!body.phone) throw new Error('الاسم ورقم الهاتف مطلوبان'); const ph=norm(body.phone); if(d.members.some(m=>m.phone===ph)) throw new Error('رقم الهاتف مسجل لعضو آخر'); const role=body.role||'member'; if((role==='treasurer'||role==='president')&&(!body.pin||String(body.pin).trim().length<4)) throw new Error('أمين الصندوق والرئيس يحتاجان رمز PIN من 4 أرقام على الأقل'); const m={id:localUid(),name:body.name,phone:ph,role:role,pin:(role==='treasurer'||role==='president')?String(body.pin).trim():'',status:'active',joinedMonth:body.joinedMonth||'2027-01',archived:false}; d.members.push(m); localAudit(d,a.name,'أضاف عضواً: '+m.name); save(); return {ok:true,member:m};}
+ if(method==='PUT'&&path.startsWith('/api/members/')){const a=need(['treasurer']); const id=path.split('/')[3]; const m=d.members.find(x=>x.id===id); if(m){Object.assign(m,body); localAudit(d,a.name,'عدّل بيانات العضو: '+m.name);} save(); return {ok:true};}
+ if(method==='POST'&&/^\/api\/members\/[^/]+\/(archive|restore)$/.test(path)){const a=need(['treasurer']); const parts=path.split('/'); const id=parts[3]; const act=parts[4]; const m=d.members.find(x=>x.id===id); if(!m) throw new Error('العضو غير موجود'); if(act==='archive'){ if(m.status==='active') throw new Error('لا يمكن أرشفة عضو نشط — غيّر حالته إلى منسحب أو موقوف مؤقتاً أولاً'); const n=d.payments.filter(p=>p.memberId===id).length; m.archived=true; d.archives.unshift({id:localUid(),kind:'member',ref:m.name,createdBy:a.name,createdAt:localNow(),snapshot:{member:m,payments:d.payments.filter(p=>p.memberId===id)}}); localAudit(d,a.name,'أرشف العضو: '+m.name+' (دفعاته محفوظة: '+n+')'); } else { m.archived=false; localAudit(d,a.name,'استعاد العضو من الأرشيف: '+m.name); } save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/payments'){const a=need(['treasurer']); const {memberId,year,month,method,ref,date,paidBy,advance,note}=body; if(!memberId||!year||!month) throw new Error('العضو والسنة والشهر مطلوبة'); if(d.closedYears.includes(Number(year))) throw new Error('السنة '+year+' مغلقة ومؤرشفة — أعد فتحها أولاً إن كان ذلك ضرورياً'); if(d.payments.some(p=>p.memberId===memberId&&p.year===Number(year)&&p.month===Number(month))) throw new Error('هذا الشهر مدفوع مسبقاً لهذا العضو'); const p={id:localUid(),memberId,year:Number(year),month:Number(month),amount:d.fee,method:method||'cash',ref:ref||'',date:date||new Date().toISOString().slice(0,10),paidBy:paidBy||memberId,advance:!!advance,note:note||''}; d.payments.push(p); localAudit(d,a.name,'سجل دفعة 5 د.أ — '+((d.members.find(m=>m.id===memberId)||{}).name||'')+' — '+p.year+'/'+p.month+' ('+p.method+')'); save(); return {ok:true,payment:p};}
+ if(method==='DELETE'&&path.startsWith('/api/payments/')){const a=need(['treasurer']); const id=path.split('/')[3]; d.payments=d.payments.filter(p=>p.id!==id); localAudit(d,a.name,'حذف دفعة (تصحيح خطأ)'); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/expenses'){const a=need(['treasurer']); const {title,category,amount,date,method,details,receipt}=body; if(!title||!amount) throw new Error('عنوان المصروف والمبلغ مطلوبان'); const y=Number(String(date||'').slice(0,4)); if(y&&d.closedYears.includes(y)) throw new Error('السنة مغلقة ومؤرشفة'); const e={id:localUid(),title,category:category||'أخرى',amount:Number(amount),date:date||new Date().toISOString().slice(0,10),method:method||'cash',details:details||'',receipt:receipt||'',approved:Number(amount)<=50,approvedBy:Number(amount)<=50?'تلقائي (≤50)':''}; d.expenses.push(e); localAudit(d,a.name,'سجل مصروفاً: '+e.title+' — '+e.amount+' د.أ'+(e.approved?'':' (بانتظار موافقة الرئيس)')); save(); return {ok:true,expense:e,needsApproval:!e.approved};}
+ if(method==='POST'&&/^\/api\/expenses\/[^/]+\/approve$/.test(path)){const a=need(['treasurer','president']); const id=path.split('/')[3]; const e=d.expenses.find(x=>x.id===id); if(e){e.approved=true;e.approvedBy=a.name;localAudit(d,a.name,'وافق على مصروف: '+e.title);} save(); return {ok:true};}
+ if(method==='DELETE'&&path.startsWith('/api/expenses/')){const a=need(['treasurer']); const id=path.split('/')[3]; d.expenses=d.expenses.filter(e=>e.id!==id); localAudit(d,a.name,'حذف مصروفاً (تصحيح خطأ)'); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/aid'){const a=need(['treasurer']); const r={id:localUid(),kind:body.kind||'in',amount:Number(body.amount),date:body.date||new Date().toISOString().slice(0,10),note:body.note||'',memberId:body.memberId||''}; d.aid.push(r); localAudit(d,a.name,'سجل حركة في صندوق المساعدات: '+r.amount+' د.أ'); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/meetings'){const a=need(['treasurer']); const mt={id:localUid(),date:body.date||new Date().toISOString().slice(0,10),title:body.title||'اجتماع',decisions:body.decisions||'',attendees:body.attendees||''}; d.meetings.push(mt); localAudit(d,a.name,'سجل محضر اجتماع: '+mt.title); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/archive/year'){const a=need(['treasurer']); const year=Number(body.year); if(!d.closedYears.includes(year))d.closedYears.push(year); d.archives.unshift({id:localUid(),kind:'year',ref:String(year),createdBy:a.name,createdAt:localNow(),snapshot:{payments:d.payments.filter(p=>p.year===year),expenses:d.expenses.filter(e=>Number(String(e.date).slice(0,4))===year),aid:d.aid.filter(x=>Number(String(x.date).slice(0,4))===year),meetings:d.meetings.filter(x=>Number(String(x.date).slice(0,4))===year)}}); localAudit(d,a.name,'أغلق وأرشف سنة '+year); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/archive/reopen'){const a=need(['treasurer']); const year=Number(body.year); d.closedYears=d.closedYears.filter(y=>y!==year); localAudit(d,a.name,'أعاد فتح سنة '+year); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/archive/backup'){const a=need(['treasurer']); d.archives.unshift({id:localUid(),kind:'backup',ref:'نسخة أرشيف كاملة',createdBy:a.name,createdAt:localNow(),snapshot:JSON.parse(JSON.stringify(d))}); localAudit(d,a.name,'أنشأ نسخة أرشيف كاملة'); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/pin'){const u=USER&&d.members.find(m=>m.phone===USER.phone); if(!u) throw new Error('سجّل الدخول أولاً'); if(u.role!=='treasurer'&&u.role!=='president') throw new Error('تغيير الرمز لأمين الصندوق والرئيس فقط'); if(!body.pin||String(body.pin).trim().length<4) throw new Error('الرمز الجديد 4 أرقام على الأقل'); u.pin=String(body.pin).trim(); localAudit(d,u.name,'غيّر رمز PIN الخاص به'); save(); return {ok:true};}
+ if(method==='POST'&&path==='/api/settings'){const a=need(['treasurer']); if(body.clearDemo){d.members=[];d.payments=[];d.expenses=[];d.aid=[];d.meetings=[];d.archives=[];d.closedYears=[];d.demo=false;} localAudit(d,a.name,'حدّث الإعدادات'); save(); return {ok:true};}
+ throw new Error('المسار غير موجود: '+method+' '+path);
+}
+// تحميل البيانات مع مهلة 5 ثوانٍ — لا يوقف عرض الواجهة أبداً؛ عند فشل الشبكة يتحول التطبيق تلقائياً للوضع المحلي (localStorage على هذا الجهاز فقط) مع لافتة واضحة.
+let LOAD_SEQ=0;
+async function load(){
+ if(SB_CONFIGURED){
+  // المسار المشترك: الحالة من Supabase أولاً؛ عند فشل الشبكة أو انتهاء المهلة (8 ثوانٍ) نتحول للوضع المحلي.
+  const seq=++LOAD_SEQ;LOAD_STATE='loading';LOAD_ERR='';render();
+  const timeout=new Promise((_,rej)=>setTimeout(()=>{const e=new Error('انتهت مهلة الاتصال بقاعدة البيانات المشتركة — تم التحويل للوضع المحلي');e.isNetwork=true;rej(e);},8000));
+  try{
+   let d=await Promise.race([sbLoadState(),timeout]);
+   if(seq!==LOAD_SEQ)return;
+   if(!d||isDemoState(d)){ d=localSeed(); try{ await sbSaveState(d); }catch(e){} }
+   S=d; SHARED_MODE=true; LOCAL=false; localSave(d); LOAD_STATE='ready';
+  }catch(e){ if(seq!==LOAD_SEQ)return; SHARED_MODE=false; enterLocalMode(); LOAD_STATE='ready'; LOAD_ERR=''; }
+  render(); return;
+ }
+ if(!API_BASE){enterLocalMode();LOAD_STATE='ready';render();return;} // لا خادم: تحميل محلي فوري، بدون انتظار.
+if(LOCAL){S=localLoad();LOAD_STATE='ready';render();return;}const seq=++LOAD_SEQ;LOAD_STATE='loading';LOAD_ERR='';render();const timeout=new Promise((_,rej)=>setTimeout(()=>{const e=new Error('انتهت مهلة تحميل البيانات (5 ثوانٍ) — تم التحويل للوضع المحلي');e.isNetwork=true;rej(e);},5000));try{S=await Promise.race([api('/api/state','GET',undefined,5000),timeout]);if(seq!==LOAD_SEQ)return;LOAD_STATE='ready';}catch(e){if(seq!==LOAD_SEQ)return;enterLocalMode();LOAD_STATE='ready';LOAD_ERR='';}render();}
+function loadNotice(){if(LOAD_STATE==='error')return `<div class="warn">⚠️ تعذر تحميل البيانات: ${esc(LOAD_ERR)}<br><button class="btn" onclick="load()">🔄 إعادة المحاولة</button></div>`;if(LOAD_STATE==='loading')return `<p><small>جارٍ تحميل البيانات… إذا تأخرت أكثر من بضع ثوانٍ، اضغط <button class="btn ghost" onclick="load()">إعادة المحاولة</button></small></p>`;return '';}
+function memberName(id){const m=S.members.find(x=>x.id===id);return m?m.name:id;}
+function paidMonths(mid,y){return S.payments.filter(p=>p.memberId===mid&&p.year===y).map(p=>p.month);}
+function statusOf(m,y,mo){const p=S.payments.find(p=>p.memberId===m.id&&p.year===y&&p.month===mo);if(p)return p.advance?'prepaid':'paid';const today=new Date();const due=new Date(y,mo,30);return (y<today.getFullYear()||(y===today.getFullYear()&&mo<today.getMonth()+1)||(y===today.getFullYear()&&mo===today.getMonth()+1&&today.getDate()>30))?'late':'unpaid';}
+function waLink(phone,msg){return 'https://wa.me/'+phone.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(msg);}
+function reminderMsg(m,y,mo){let arrearsCount=0;for(let mm=1;mm<=12;mm++){if(statusOf(m,y,mm)==='late'||statusOf(m,y,mm)==='unpaid')arrearsCount++;}return `السلام عليكم ${m.name}، تذكير من جمعية أبناء وأحفاد أبو خليفة: اشتراك ${MONTHS[mo-1]} ${y} بقيمة 5 دنانير، مستحق يوم 30.${arrearsCount?` المتأخر عليك: ${arrearsCount} ${arrearsCount===1?'شهر':arrearsCount===2?'شهران':'أشهر'} (${arrearsCount*5} د.أ).`:''} الدفع كاش أو كليك. شكراً لكم.`;}
+</script>
+
+<script>
+const SVG=(inner)=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const ICONS={
+dash:SVG('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'),
+members:SVG('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+subs:SVG('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>'),
+exp:SVG('<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>'),
+aid:SVG('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+meet:SVG('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>'),
+rep:SVG('<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'),
+arch:SVG('<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>'),
+set:SVG('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>')};
+const TABS=[['dash','لوحة التحكم'],['members','الأعضاء'],['subs','الاشتراكات'],['exp','المصروفات'],['aid','صندوق المساعدات'],['meet','الاجتماعات'],['rep','التقارير'],['arch','الأرشيف'],['set','الإعدادات والتسليم']];
+let PREV_TAB=null,MOTION_ON=false;
+function runMotion(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const app=document.getElementById('app');if(!app)return;app.classList.add('page-enter');const fills=app.querySelectorAll('.progress-fill[data-w]');fills.forEach(f=>{const w=f.getAttribute('data-w');f.style.width='0%';requestAnimationFrame(()=>{requestAnimationFrame(()=>{f.style.width=w+'%';});});});const vals=app.querySelectorAll('.kpi-value[data-count]');vals.forEach(el=>{const target=Number(el.getAttribute('data-count')||0);const total=el.getAttribute('data-total');const kind=el.getAttribute('data-kind');const dur=600,t0=performance.now();const fmtN=n=>kind==='money'?Number(n).toLocaleString('en')+' د.أ':(total!=null?n+' / '+total:String(n));if(target===0)return;const step=now=>{const p=Math.min(1,(now-t0)/dur);const e=1-Math.pow(1-p,3);el.textContent=fmtN(Math.round(target*e));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}catch(e){}}
+function render(){
+ MOTION_ON=TAB!==PREV_TAB;PREV_TAB=TAB;
+ const nav=document.getElementById('tabs');
+ // التبويبات تظهر فقط بعد تسجيل الدخول — قبل الدخول تظهر الترويسة وشاشة الدخول فقط.
+ // شريط تنقل واحد: اسم القسم الحالي + زر قائمة منسدلة (نص فقط، بدون إيموجي).
+ if(!USER){nav.innerHTML='';}
+ else{
+  const curKey=(TABS.find(([k])=>k===TAB)||TABS[0])[0];
+  const cur=(TABS.find(([k])=>k===TAB)||TABS[0])[1];
+  nav.innerHTML=`<button class="menu-btn" onclick="MENU_OPEN=!MENU_OPEN;render()">☰ القائمة</button><span class="nav-current">${ICONS[curKey]}<span>${cur}</span></span>`
+   +(MENU_OPEN?`<div class="menu">${TABS.map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';MENU_OPEN=false;render()">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>`:'');
+ }
+ // الغطاء الخلفي المموّه: عنصر مستقل في body (خارج سياق nav) حتى يعمل blur على المحتوى فعلاً؛ الترويسة وشريط التنقل فوقه.
+ document.getElementById('menu-backdrop').classList.toggle('show', !!(USER&&MENU_OPEN));
+ const app=document.getElementById('app');
+ // الواجهة تُعرض فوراً قبل وصول البيانات — لا انتظار لـ /api/state.
+ if(!S){
+   if(!USER){app.innerHTML=(LOCAL?localBanner():'')+loginHTML()+loadNotice();return;}
+   app.innerHTML=(LOCAL?localBanner():'')+`<div class="card"><h2>جارٍ تحميل بياناتك…</h2>${loadNotice()}</div>`;
+   return;
+ }
+ // الإعداد الأولي: لا أمين صندوق بعد — شاشة إعداد الجمعية بدل الدخول.
+ if(needsSetup()){USER=null;try{localStorage.removeItem('jamiyat-user');}catch(e){}nav.innerHTML='';document.getElementById('menu-backdrop').classList.toggle('show',false);app.innerHTML=setupHTML();return;}
+ if(!USER){app.innerHTML=(LOCAL?localBanner():'')+loginHTML();return;}
+ let h='';
+ if(LOCAL) h+=localBanner();
+ if(TAB!=='dash') h+=`<div class="card"><b>مرحباً ${esc(USER.name)}</b> — ${USER.role==='treasurer'?'أمين الصندوق':USER.role==='president'?'رئيس الجمعية':'عضو'} — ${esc(USER.phone)} <button class="btn ghost no-print" onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">تسجيل الخروج</button> ${SHARED_MODE?'<small>متصل — بيانات مشتركة بين جميع الأجهزة</small>':S.mode==='local'?'<small>وضع محلي — محفوظ على هذا الجهاز فقط</small>':''}</div>`;
+ if(TAB==='dash') h+=dashHTML();
+ if(TAB==='members') h+=membersHTML();
+ if(TAB==='subs') h+=subsHTML();
+ if(TAB==='exp') h+=expHTML();
+ if(TAB==='aid') h+=aidHTML();
+ if(TAB==='meet') h+=meetHTML();
+ if(TAB==='rep') h+=repHTML();
+ if(TAB==='arch') h+=archHTML();
+ if(TAB==='set') h+=setHTML();
+ const ph=document.getElementById('print-header');
+ if(ph){ph.querySelector('.ph-tab').textContent=(TABS.find(([k])=>k===TAB)||TABS[0])[1]+' — '+YEAR;ph.querySelector('.ph-date').textContent=new Date().toLocaleDateString('ar-JO',{year:'numeric',month:'long',day:'numeric'});}
+ app.innerHTML=h;
+ if(MOTION_ON)runMotion();
+}
+let ADD_MSG='',ADD_MSG_OK=true; // رسالة إضافة العضو — تظهر داخل الصفحة (نجاح أخضر / خطأ أحمر)، لا نافذة تنبيه فقط.
+function setupHTML(){return `<div class="card"><h2>إعداد الجمعية لأول مرة</h2><p>هذه أول مرة تُفتح فيها الجمعية على هذا الجهاز. أدخل بيانات أمين الصندوق والرئيس الحقيقيين — هما أول عضوي الجمعية، والدخول بعد ذلك يكون بهما فقط.</p><h3>أمين الصندوق</h3><div class="row"><div><label>الاسم</label><input id="st-tname" placeholder="اسم أمين الصندوق"></div><div><label>الهاتف</label><input id="st-tphone" inputmode="tel" placeholder="07xxxxxxxx"></div><div><label>رمز PIN (4 أرقام على الأقل)</label><input id="st-tpin" type="password" inputmode="numeric" placeholder="••••"></div></div><h3>رئيس الجمعية</h3><div class="row"><div><label>الاسم</label><input id="st-pname" placeholder="اسم الرئيس"></div><div><label>الهاتف</label><input id="st-pphone" inputmode="tel" placeholder="07xxxxxxxx"></div><div><label>رمز PIN (4 أرقام على الأقل)</label><input id="st-ppin" type="password" inputmode="numeric" placeholder="••••"></div></div><button class="btn" onclick="setupAssociation()">بدء الجمعية</button><p id="setup-err" style="color:red;font-weight:600"></p><p><small>الاشتراك الشهري 5 د.أ من كانون الثاني 2027، والاستحقاق يوم 30 من كل شهر. الدخول بعد ذلك: العضو برقم هاتفه فقط، وأمين الصندوق والرئيس برقم الهاتف + رمز PIN.</small></p></div>`;}
+async function setupAssociation(){const g=id=>document.getElementById(id).value.trim();const tn=g('st-tname'),tp=g('st-tphone').replace(/[^0-9]/g,''),tpin=g('st-tpin'),pn=g('st-pname'),pp=g('st-pphone').replace(/[^0-9]/g,''),ppin=g('st-ppin');const err=m=>{document.getElementById('setup-err').textContent=m;};if(!tn||!pn)return err('أدخل اسمي أمين الصندوق والرئيس.');if(tp.length<9||pp.length<9)return err('أدخل رقم هاتف صحيح لكل منهما (9 أرقام على الأقل).');if(tp===pp)return err('رقم هاتف أمين الصندوق والرئيس يجب أن يكونا مختلفين.');if(tpin.length<4||ppin.length<4)return err('أدخل رمز PIN من 4 أرقام على الأقل لأمين الصندوق وللرئيس.');const d=await loadStateForWrite();d.members=[{id:'m-treasurer',name:tn,phone:tp,pin:tpin,role:'treasurer',status:'active',joinedMonth:'2027-01',archived:false},{id:'m-president',name:pn,phone:pp,pin:ppin,role:'president',status:'active',joinedMonth:'2027-01',archived:false}];d.settings.treasurerPhone=tp;d.settings.presidentPhone=pp;localAudit(d,tn,'بدأ الجمعية — إعداد أمين الصندوق والرئيس');await persistState(d);USER=null;render();}
+let AUTH_TAB='login';
+function showAuthTab(t){AUTH_TAB=t;const l=document.getElementById('tab-login'),r=document.getElementById('tab-reg');if(l)l.classList.toggle('on',t==='login');if(r)r.classList.toggle('on',t==='register');const pl=document.getElementById('panel-login'),pr=document.getElementById('panel-register');if(pl)pl.style.display=t==='login'?'':'none';if(pr)pr.style.display=t==='register'?'':'none';}
+function loginHTML(){return `<div class="auth-wrap"><div class="auth-card"><h2 class="auth-title">جمعية أبناء وأحفاد أبو خليفة</h2><p class="auth-sub">اشتراك شهري 5 دنانير — مستحق يوم 30 من كل شهر</p><div class="auth-tabs"><button id="tab-login" class="auth-tab ${AUTH_TAB==='login'?'on':''}" onclick="showAuthTab('login')">تسجيل الدخول</button><button id="tab-reg" class="auth-tab ${AUTH_TAB==='register'?'on':''}" onclick="showAuthTab('register')">تسجيل جديد</button></div><div id="panel-login" style="display:${AUTH_TAB==='login'?'':'none'}"><p id="login-hint" style="margin:0 0 4px;color:#555;font-size:14px">أدخل رقم هاتفك المسجل — يتعرف التطبيق على صفتك تلقائياً: عضو أو رئيس أو أمين صندوق.</p><label>رقم الهاتف</label><input id="ph" placeholder="07xxxxxxxx" inputmode="tel" autocomplete="tel" oninput="updateLoginPinVisibility()"><div id="pin-wrap" style="display:none"><label>رمز PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div><button class="btn" onclick="doLogin()">دخول</button><p id="err" class="auth-msg err"></p></div><div id="panel-register" style="display:${AUTH_TAB==='register'?'':'none'}"><p style="margin:0 0 4px;color:#555;font-size:14px">لست عضواً بعد؟ أرسل طلب تسجيل، وسيضيفك أمين الصندوق بعد الاعتماد.</p><p style="margin:0 0 10px;color:#0f5132;font-size:13px;font-weight:600">طريقتان للتسجيل: (1) تسجيل ذاتي من هنا — ترسل طلبك ويعتمده أمين الصندوق. (2) تسجيل يدوي — يضيفك أمين الصندوق مباشرة من تبويب الأعضاء.</p><label>الاسم الكامل</label><input id="rg-name" placeholder="اسمك الكامل"><label>رقم الهاتف</label><input id="rg-phone" placeholder="07xxxxxxxx" inputmode="tel" autocomplete="tel"><label>ملاحظة (اختياري)</label><input id="rg-note" placeholder="مثال: ابن فلان، أو رقم هاتف بديل"><button class="btn" onclick="submitRegistration()">إرسال طلب التسجيل</button><p id="reg-msg" class="auth-msg"></p></div><p class="auth-note">الدخول: العضو برقم هاتفه فقط، بدون رمز. أمين الصندوق والرئيس برقم الهاتف + رمز PIN. التطبيق يتعرف على صفتك من رقم هاتفك: أمين الصندوق يدير الجمعية، والرئيس يوافق على المصروفات فوق 50 د.أ، والعضو يرى اشتراكاته والتقارير العامة — لا إضافة ولا تعديل ولا حذف.</p></div></div>`;}
+async function submitRegistration(){const msg=document.getElementById('reg-msg');const set=(t,ok)=>{if(msg){msg.textContent=t;msg.className='auth-msg '+(ok?'ok':'err');}};const name=document.getElementById('rg-name').value.trim();const phone=document.getElementById('rg-phone').value.trim();const note=document.getElementById('rg-note').value.trim();try{await api('/api/registrations','POST',{name,phone,note});set('تم استلام طلبك — سيضيفك أمين الصندوق وسيخبرك.',true);document.getElementById('rg-name').value='';document.getElementById('rg-phone').value='';document.getElementById('rg-note').value='';}catch(e){set(e.message,false);}}
+let REG_MSG='',REG_MSG_OK=true;
+async function approveRegistration(id){try{await api('/api/registrations/'+id+'/approve','POST',{});await load();REG_MSG='تم اعتماد الطلب وإضافة العضو — يستطيع الدخول برقم هاتفه فقط.';REG_MSG_OK=true;TAB='members';render();}catch(e){REG_MSG=e.message;REG_MSG_OK=false;TAB='members';render();}}
+async function rejectRegistration(id){if(!confirm('رفض طلب التسجيل هذا؟'))return;try{await api('/api/registrations/'+id+'/reject','POST',{});await load();REG_MSG='تم رفض الطلب.';REG_MSG_OK=true;TAB='members';render();}catch(e){REG_MSG=e.message;REG_MSG_OK=false;TAB='members';render();}}
+function updateLoginPinVisibility(){const phEl=document.getElementById('ph'),wrap=document.getElementById('pin-wrap'),hint=document.getElementById('login-hint');if(!phEl||!wrap)return;const ph=String(phEl.value||'').replace(/[^0-9]/g,'');const m=S?(S.members||[]).find(x=>x.phone===ph):null;if(m&&(m.role==='treasurer'||m.role==='president')){wrap.style.display='';if(hint)hint.textContent='أمين الصندوق / رئيس الجمعية — أدخل رمز PIN أيضاً.';}else if(m){wrap.style.display='none';if(hint)hint.textContent='عضو — أدخل رقم هاتفك فقط، بدون رمز.';}else if(ph.length>=9){wrap.style.display='none';if(hint)hint.textContent='رقم غير مسجل — تأكد من الرقم أو تواصل مع أمين الصندوق.';}else{wrap.style.display='none';if(hint)hint.textContent='أدخل رقم هاتفك المسجل — يتعرف التطبيق على صفتك تلقائياً: عضو أو رئيس أو أمين صندوق.';}}
+async function doLogin(){const ph=document.getElementById('ph').value;const pinEl=document.getElementById('pin');try{const r=await api('/api/login','POST',{phone:ph,pin:pinEl?pinEl.value:''});USER=r.user;localStorage.setItem('jamiyat-user',JSON.stringify(USER));if(!S)load();else render();}catch(e){document.getElementById('err').textContent=e.message;if(/PIN/.test(e.message||'')){const w=document.getElementById('pin-wrap');if(w){w.style.display='';}if(pinEl)pinEl.focus();}}}
+function totals(y){const inc=S.payments.filter(p=>p.year===y).reduce((a,p)=>a+p.amount,0);const exp=S.expenses.filter(e=>Number(e.date.slice(0,4))===y).reduce((a,e)=>a+e.amount,0);const aidIn=S.aid.filter(a=>a.kind==='in'&&Number(a.date.slice(0,4))===y).reduce((a,x)=>a+x.amount,0);const aidOut=S.aid.filter(a=>a.kind==='out'&&Number(a.date.slice(0,4))===y).reduce((a,x)=>a+x.amount,0);return{inc,exp,bal:inc-exp,aidIn,aidOut,aidBal:aidIn-aidOut};}
+function dashHTML(){
+ const t=totals(YEAR);
+ const active=S.members.filter(m=>!m.archived&&m.status==='active');
+ const now=new Date();
+ const curMo=now.getMonth()+1; // شهر التقدم الشهري: رقم الشهر الحالي داخل السنة المعروضة
+ const paidThisMonth=active.filter(m=>S.payments.some(p=>p.memberId===m.id&&p.year===YEAR&&p.month===curMo)).length;
+ const pctMonth=active.length?Math.round(paidThisMonth/active.length*100):0;
+ const myPaid=isT()||isP()?0:paidMonths(USER.id,YEAR).length;
+ const myPct=Math.round(myPaid/12*100);
+ const roleLabel=USER.role==='treasurer'?'أمين الصندوق':USER.role==='president'?'رئيس الجمعية':'عضو';
+ // المتأخرون مجمّعون حسب العضو: عدد الأشهر المتأخرة + المبلغ المستحق (5 د.أ عن كل شهر).
+ const lateBy={};
+ active.forEach(m=>{for(let mo=1;mo<=12;mo++)if(statusOf(m,YEAR,mo)==='late'){if(!lateBy[m.id])lateBy[m.id]={m,months:[]};lateBy[m.id].months.push(mo);}});
+ const lateList=Object.values(lateBy).sort((a,b)=>b.months.length-a.months.length);
+ const lateCount=lateList.length;
+ const lateMonthsTotal=lateList.reduce((a,x)=>a+x.months.length,0);
+ // آخر النشاطات: أحدث الدفعات والمصروفات معاً، مرتبة حسب التاريخ.
+ const acts=[];
+ S.payments.filter(p=>p.year===YEAR).forEach(p=>acts.push({kind:'in',date:p.date,title:'دفعة اشتراك — '+memberName(p.memberId),amount:p.amount,sub:MONTHS[p.month-1]+' '+p.year+' — '+(p.method==='cliq'?'كليك':'كاش')}));
+ S.expenses.filter(e=>Number(String(e.date).slice(0,4))===YEAR).forEach(e=>acts.push({kind:'out',date:e.date,title:'مصروف — '+e.title,amount:e.amount,sub:esc(e.category)}));
+ acts.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const recent=acts.slice(0,5);
+ const heroRoleIcon=ICONS[USER.role==='treasurer'?'set':USER.role==='president'?'meet':'members'];
+ const waIcon=SVG('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>');
+ const go=(tab,label,sub,icon)=>`<button class="qa-btn" onclick="TAB='${tab}';MENU_OPEN=false;render()">${icon}<span>${label}</span><small>${sub}</small></button>`;
+ let h='';
+ // بطاقة الترحيب
+ h+=`<div class="dash-hero${MOTION_ON?' m-hero':''}"><h2>مرحباً، ${esc(USER.name)}</h2><p class="hero-sub">جمعية أبناء وأحفاد أبو خليفة — السنة المالية ${YEAR}${S.closedYears.includes(YEAR)?' — مغلقة ومؤرشفة':''}</p><div class="hero-meta"><span class="hero-chip">${heroRoleIcon}${roleLabel}</span><span class="hero-chip">${esc(USER.phone)}</span>${SHARED_MODE?'<span class="hero-chip">متصل — بيانات مشتركة بين جميع الأجهزة</span>':'<span class="hero-chip">وضع محلي — محفوظ على هذا الجهاز فقط</span>'}<select onchange="YEAR=+this.value;render()" aria-label="السنة">${[2027,2028,2029].map(v=>`<option value="${v}" ${v===YEAR?'selected':''}>${v}</option>`).join('')}</select><button class="btn ghost no-print" onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">تسجيل الخروج</button></div></div>`;
+ // بطاقات المؤشرات الأربعة
+ const payCount=S.payments.filter(p=>p.year===YEAR).length;
+ const expCount=S.expenses.filter(e=>Number(String(e.date).slice(0,4))===YEAR).length;
+ h+=`<div class="kpi-grid">
+  <div class="kpi-card k-inc${MOTION_ON?' m-kpi':''}" style="--d:.05s"><div class="kpi-top"><span class="kpi-ico i-green">${SVG('<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>')}</span><span class="kpi-label">إجمالي الإيرادات ${YEAR}</span></div><div class="kpi-value" data-count="${t.inc}" data-kind="money">${fmt(t.inc)}</div><div class="kpi-sub">${payCount} دفعة مسجلة</div></div>
+  <div class="kpi-card k-exp${MOTION_ON?' m-kpi':''}" style="--d:.10s"><div class="kpi-top"><span class="kpi-ico i-red">${SVG('<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/>')}</span><span class="kpi-label">إجمالي المصروفات ${YEAR}</span></div><div class="kpi-value" data-count="${t.exp}" data-kind="money">${fmt(t.exp)}</div><div class="kpi-sub">${expCount} مصروف مسجل</div></div>
+  <div class="kpi-card k-bal${MOTION_ON?' m-kpi':''}" style="--d:.15s"><div class="kpi-top"><span class="kpi-ico i-dark">${SVG('<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a3.5 3.5 0 0 0 6 0L5 7Z"/><path d="M19 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6Z"/><path d="M8 21h8"/>')}</span><span class="kpi-label">الرصيد الحالي</span></div><div class="kpi-value" data-count="${t.bal}" data-kind="money">${fmt(t.bal)}</div><div class="kpi-sub">إيرادات ${YEAR} − مصروفات ${YEAR}</div></div>
+  <div class="kpi-card k-mem${MOTION_ON?' m-kpi':''}" style="--d:.20s"><div class="kpi-top"><span class="kpi-ico i-blue">${ICONS.members}</span><span class="kpi-label">${isT()||isP()?'سددوا هذا الشهر':'اشتراكاتي المدفوعة'}</span></div><div class="kpi-value" data-count="${isT()||isP()?paidThisMonth:myPaid}" data-total="${isT()||isP()?active.length:12}" data-kind="frac">${isT()||isP()?paidThisMonth+' / '+active.length:myPaid+' / 12'}</div><div class="kpi-sub">${isT()||isP()?MONTHS[curMo-1]+' '+YEAR+' — '+active.length+' عضواً نشطاً':'من 12 شهراً في '+YEAR}</div></div>
+ </div>`;
+ // بطاقة التقدم الشهري + إجراءات سريعة
+ h+=`<div class="dash-grid"><div class="dash-card${MOTION_ON?' m-card':''}" style="--d:.22s"><h3>${SVG('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>')}${isT()||isP()?'تقدّم تحصيل '+MONTHS[curMo-1]+' '+YEAR:'تقدّم اشتراكاتي في '+YEAR}</h3>`;
+ if(isT()||isP()){
+   h+=`<div class="progress-nums"><span>سدد ${paidThisMonth} من ${active.length} عضواً</span><span>${pctMonth}٪</span></div><div class="progress-track"><div class="progress-fill" data-w="${pctMonth}" style="width:${pctMonth}%"></div></div><p class="empty-note">المحصّل هذا الشهر: ${fmt(paidThisMonth*S.fee)} من متوقع ${fmt(active.length*S.fee)} — المتبقي ${active.length-paidThisMonth} عضواً (${fmt((active.length-paidThisMonth)*S.fee)}).</p>`;
+ }else{
+   h+=`<div class="progress-nums"><span>سددت ${myPaid} من 12 شهراً</span><span>${myPct}٪</span></div><div class="progress-track"><div class="progress-fill" data-w="${myPct}" style="width:${myPct}%"></div></div><p class="empty-note">اشتراك ${YEAR}: ${myPaid}/12 شهراً مدفوعة — المتبقي ${12-myPaid} أشهر (${fmt((12-myPaid)*S.fee)}).</p>`;
+ }
+ h+=`</div>`;
+ // إجراءات سريعة
+ h+=`<div class="dash-card${MOTION_ON?' m-card':''}" style="--d:.27s"><h3>${SVG('<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>')}إجراءات سريعة</h3><div class="qa-grid">`;
+ if(isT()){
+   h+=go('subs','تسجيل دفعة','كاش أو كليك — 5 د.أ',ICONS.subs)+go('exp','تسجيل مصروف','مع التصنيف والإيصال',ICONS.exp)+go('members','إضافة عضو','أو اعتماد طلب تسجيل',ICONS.members)+go('rep','إرسال ملخص واتساب','ملخص شهري لكل عضو',waIcon);
+ }else if(isP()){
+   h+=go('exp','موافقة المصروفات','المصروفات فوق 50 د.أ',ICONS.exp)+go('rep','التقارير','شهري وسنوي — طباعة',ICONS.rep)+go('members','الأعضاء','قائمة الأعضاء وحالاتهم',ICONS.members)+go('subs','الاشتراكات','من سدد ومن تأخر',ICONS.subs);
+ }else{
+   h+=go('subs','اشتراكاتي','شهورك المدفوعة والمستحقة',ICONS.subs)+go('rep','التقارير','الملخص المالي للجمعية',ICONS.rep)+go('exp','المصروفات','كل المصروفات بتفاصيلها',ICONS.exp)+go('members','الأعضاء','أعضاء الجمعية',ICONS.members);
+ }
+ h+=`</div></div></div>`;
+ // آخر النشاطات + المتأخرون
+ h+=`<div class="dash-grid"><div class="dash-card${MOTION_ON?' m-card':''}" style="--d:.32s"><h3>${SVG('<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>')}آخر النشاطات</h3>`;
+ if(recent.length){
+   h+=recent.map(a=>`<div class="act-item"><span class="act-ico ${a.kind}">${a.kind==='in'?SVG('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>'):SVG('<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>')}</span><div class="act-body"><div class="act-title">${a.title}</div><div class="act-date">${esc(a.date)} — ${a.sub}</div></div><span class="act-amt ${a.kind}">${a.kind==='in'?'+':'−'} ${a.amount} د.أ</span></div>`).join('');
+ }else h+=`<p class="empty-note">لا يوجد نشاط بعد في ${YEAR} — سجّل أول دفعة أو مصروف وستظهر هنا.</p>`;
+ h+=`</div>`;
+ if(isT()){
+   h+=`<div class="dash-card${MOTION_ON?' m-card':''}" style="--d:.37s"><h3>${SVG('<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>')}المتأخرون عن السداد</h3>`;
+   if(lateList.length){
+     h+=`<p class="empty-note">${lateCount} عضواً متأخراً — ${lateMonthsTotal} شهراً متأخراً (${fmt(lateMonthsTotal*S.fee)} مستحقة).</p>`+lateList.slice(0,5).map(({m,months})=>`<div class="late-item"><div class="act-body"><div class="act-title">${esc(m.name)}</div><div class="act-date">${months.length} ${months.length===1?'شهر':months.length===2?'شهران':'أشهر'} متأخرة — ${months.map(mo=>MONTHS[mo-1]).join('، ')}</div></div><span class="late-badge">${fmt(months.length*S.fee)}</span><a class="btn wa no-print" target="_blank" href="${waLink(m.phone,reminderMsg(m,YEAR,months[0]))}">تذكير واتساب</a></div>`).join('');
+     if(lateList.length>5)h+=`<p class="empty-note">و ${lateList.length-5} أعضاء متأخرين آخرين — شاهد القائمة الكاملة في لوحة التحكم.</p>`;
+   }else h+=`<p class="empty-note">لا يوجد متأخرون عن السداد في ${YEAR}.</p>`;
+   h+=`</div>`;
+ }else{
+   h+=`<div class="dash-card${MOTION_ON?' m-card':''}" style="--d:.37s"><h3>${ICONS.subs}اشتراكاتي — ${YEAR}</h3>${subsTable(USER.id)}</div>`;
+ }
+ h+=`</div>`;
+ return h;}
+function subsTable(mid){let h='<table><tr><th>الشهر</th><th>الحالة</th><th>الطريقة</th></tr>';for(let mo=1;mo<=12;mo++){const st=statusOf({id:mid},YEAR,mo);const p=S.payments.find(p=>p.memberId===mid&&p.year===YEAR&&p.month===mo);h+=`<tr><td>${MONTHS[mo-1]}</td><td><span class="badge ${st==='paid'?'paid':st==='late'?'late':st==='prepaid'?'pre':''}">${st==='paid'?'مدفوع':st==='late'?'متأخر':st==='prepaid'?'مدفوع مقدماً':'غير مدفوع'}</span></td><td>${p?(p.method==='cliq'?'كليك'+(p.ref?' ('+esc(p.ref)+')':'' ):'كاش'):''}</td></tr>`;}return h+'</table>';}
+function membersHTML(){const list=S.members.filter(m=>!m.archived).slice().reverse(); // الأحدث أولاً — العضو المضاف حديثاً يظهر في أعلى القائمة فوراً.
+ const pending=(S.registrations||[]).filter(r=>r.status==='pending');
+ let h='';
+ if(isT())h+=`<div class="card"><h2>طلبات التسجيل الجديدة (${pending.length})</h2>${REG_MSG?`<p style="color:${REG_MSG_OK?'green':'red'};font-weight:600">${esc(REG_MSG)}</p>`:''}${pending.length?`<table><tr><th>الاسم</th><th>الهاتف</th><th>الملاحظة</th><th>التاريخ</th><th class="no-print">إجراءات</th></tr>${pending.map(r=>`<tr><td>${esc(r.name)}</td><td dir="ltr">${esc(r.phone)}</td><td>${esc(r.note||'—')}</td><td>${esc((r.at||'').slice(0,10))}</td><td class="no-print"><button class="btn" onclick="approveRegistration('${r.id}')">اعتماد</button> <button class="btn danger" onclick="rejectRegistration('${r.id}')">رفض</button></td></tr>`).join('')}</table>`:'<p>لا توجد طلبات تسجيل معلّقة.</p>'}<p><small>الاعتماد ينشئ العضو مباشرة — يدخل بعدها برقم هاتفه فقط.</small></p></div>`;
+ h+=`<div class="card"><h2>الأعضاء (${list.length})</h2><table><tr><th>الاسم</th><th>الهاتف</th><th>الدور</th><th>الحالة</th><th class="no-print">إجراءات</th></tr>${list.map(m=>`<tr><td>${esc(m.name)}</td><td dir="ltr">${esc(m.phone)}</td><td>${m.role==='treasurer'?'أمين الصندوق':m.role==='president'?'الرئيس':'عضو'}</td><td>${m.status==='active'?'نشط':m.status==='suspended'?'موقوف مؤقتاً':'منسحب'}</td><td class="no-print">${isT()?`<a class="btn wa" target="_blank" href="${waLink(m.phone,reminderMsg(m,YEAR,new Date().getMonth()+1))}">واتساب</a> <button class="btn ghost" onclick="archiveMember('${m.id}')">أرشفة</button>`:''}</td></tr>`).join('')}</table></div>`;
+ if(isT())h+=`<div class="card"><h2>إضافة عضو جديد</h2><div class="row"><div><label>الاسم</label><input id="mn"></div><div><label>الهاتف</label><input id="mp" inputmode="tel"></div><div><label>الدور</label><select id="mr"><option value="member">عضو</option><option value="treasurer">أمين صندوق</option><option value="president">رئيس</option></select></div><div><label>رمز PIN (لأمين الصندوق والرئيس فقط — 4 أرقام على الأقل)</label><input id="mpin" type="password" inputmode="numeric" placeholder="••••"></div><div><label>شهر الانضمام</label><select id="mj">${(()=>{let o='';for(let y=2027;y<=2029;y++)for(let mo=1;mo<=12;mo++)o+=`<option value="${y}-${String(mo).padStart(2,'0')}" ${y===2027&&mo===1?'selected':''}>${MONTHS[mo-1]} ${y}</option>`;return o;})()}</select></div></div><button class="btn" onclick="addMember()">إضافة العضو</button>${ADD_MSG?`<p style="color:${ADD_MSG_OK?'green':'red'};font-weight:600">${esc(ADD_MSG)}</p>`:''}<p><small>حالة العضو تُغيَّر من بطاقة العضو: نشط / موقوف مؤقتاً / منسحب. المنسحب تبقى متأخراته مستحقة وتُسدد قبل إغلاق عضويته، ولا يُحذف أبداً — يُؤرشف فقط.</small></p></div>
+ <div class="card"><h2>تغيير حالة عضو</h2><div class="row"><div><label>العضو</label><select id="sm">${list.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div><div><label>الحالة الجديدة</label><select id="ss"><option value="active">نشط</option><option value="suspended">موقوف مؤقتاً</option><option value="withdrawn">منسحب</option></select></div></div><button class="btn" onclick="setStatus()">حفظ الحالة</button></div>`;
+ return h;}
+async function addMember(){ADD_MSG='';ADD_MSG_OK=true;const name=document.getElementById('mn').value.trim();try{await api('/api/members','POST',{name,phone:document.getElementById('mp').value.trim(),role:document.getElementById('mr').value,pin:document.getElementById('mpin').value.trim(),joinedMonth:document.getElementById('mj').value});await load();ADD_MSG='تمت إضافة العضو: '+name;ADD_MSG_OK=true;TAB='members';render();}catch(e){ADD_MSG=e.message;ADD_MSG_OK=false;TAB='members';render();}}
+async function setStatus(){try{await api('/api/members/'+document.getElementById('sm').value,'PUT',{status:document.getElementById('ss').value});await load();alert('تم حفظ الحالة');}catch(e){alert(e.message);}}
+async function archiveMember(id){if(!confirm('أرشفة هذا العضو؟ يجب أن تكون حالته منسحباً أو موقوفاً أولاً. دفعاته تبقى محفوظة.'))return;try{await api('/api/members/'+id+'/archive','POST',{});await load();}catch(e){alert(e.message);}}
+</script>
+
+<script>
+function subsHTML(){const y=YEAR;let h=`<div class="card"><h2>الاشتراكات — ${y}</h2><label>السنة</label><select onchange="YEAR=+this.value;render()">${[2027,2028,2029].map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select>`;
+ if(!isT()){h+=`<p>عرض اشتراكاتك أنت فقط (عضو — اطلاع بدون تعديل).</p>`+subsTable(USER.id)+'</div>';return h;}
+ h+=`<table><tr><th>العضو</th>${MONTHS.map((m,i)=>`<th>${i+1}</th>`).join('')}<th>المدفوع</th></tr>${S.members.filter(m=>!m.archived&&m.status==='active').map(m=>`<tr><td>${esc(m.name)}</td>${MONTHS.map((_,i)=>{const st=statusOf(m,y,i+1);return `<td>${st==='paid'?'✅':st==='prepaid'?'🔵':st==='late'?'🔴':'—'}</td>`;}).join('')}<td>${paidMonths(m.id,y).length}/12</td></tr>`).join('')}</table></div>`;
+ h+=`<div class="card"><h2>تسجيل دفعة (أمين الصندوق فقط)</h2><div class="row"><div><label>العضو</label><select id="pm">${S.members.filter(m=>!m.archived).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div><div><label>شهر الاشتراك والسنة</label><select id="pmy">${(()=>{let o='';for(let y=2027;y<=2029;y++)for(let mo=1;mo<=12;mo++)o+=`<option value="${y}-${String(mo).padStart(2,'0')}" ${y===YEAR&&mo===1?'selected':''}>${MONTHS[mo-1]} ${y}</option>`;return o;})()}</select></div><div><label>الطريقة</label><select id="pmd"><option value="cash">كاش</option><option value="cliq">كليك</option></select></div><div><label>مرجع كليك</label><input id="pr" placeholder="CLQ-..."></div><div><label>التاريخ</label><input id="pd" type="date" value="2027-01-05"></div><div><label>الدفع عن</label><select id="pb"><option value="">نفس العضو</option>${S.members.filter(m=>!m.archived).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div></div><label><input type="checkbox" id="pa" style="width:auto"> دفع مقدم</label><br><button class="btn" onclick="addPay()">تسجيل الدفعة 5 د.أ — أمين الصندوق يؤكد الاستلام يدوياً</button><p><small>كليك وكاش لا يمكن التحقق منهما تلقائياً في الأردن — أمين الصندوق يؤكد الاستلام ويسجل المرجع والتاريخ.</small></p></div>`;
+ h+=`<div class="card"><h2>سجل الدفعات</h2><table><tr><th>العضو</th><th>الشهر</th><th>المبلغ</th><th>الطريقة</th><th>التاريخ</th><th class="no-print"></th></tr>${S.payments.filter(p=>p.year===y).map(p=>`<tr><td>${esc(memberName(p.memberId))}</td><td>${MONTHS[p.month-1]}</td><td>${p.amount}</td><td>${p.method==='cliq'?'كليك '+(p.ref||''): 'كاش'}${p.advance?' (مقدم)':''}${p.paidBy!==p.memberId?' — دفع عنه '+esc(memberName(p.paidBy)):''}</td><td>${esc(p.date)}</td><td class="no-print"><button class="btn danger" onclick="delPay('${p.id}')">حذف</button></td></tr>`).join('')}</table></div>`;return h;}
+async function addPay(){try{const ym=document.getElementById('pmy').value.split('-');await api('/api/payments','POST',{memberId:document.getElementById('pm').value,year:+ym[0],month:+ym[1],method:document.getElementById('pmd').value,ref:document.getElementById('pr').value,date:document.getElementById('pd').value,paidBy:document.getElementById('pb').value||document.getElementById('pm').value,advance:document.getElementById('pa').checked});await load();alert('تم تسجيل الدفعة');}catch(e){alert(e.message);}}
+async function delPay(id){if(!confirm('حذف هذه الدفعة؟ (تصحيح خطأ فقط)'))return;try{await api('/api/payments/'+id,'DELETE');await load();}catch(e){alert(e.message);}}
+function expHTML(){let h=`<div class="card"><h2>المصروفات — تفاصيل كاملة</h2><table><tr><th>العنوان</th><th>التصنيف</th><th>المبلغ</th><th>التاريخ</th><th>الإيصال</th><th>الموافقة</th><th class="no-print"></th></tr>${S.expenses.map(e=>`<tr><td>${esc(e.title)}<br><small>${esc(e.details||'')}</small></td><td>${esc(e.category)}</td><td>${e.amount}</td><td>${esc(e.date)}</td><td>${esc(e.receipt||'—')}</td><td>${e.approved?'✅ '+(e.approvedBy||''):('⏳ بانتظار الرئيس '+(isTP()?`<button class="btn" onclick="approveExp('${e.id}')">موافقة</button>`:''))}</td><td class="no-print">${isT()?`<button class="btn danger" onclick="delExp('${e.id}')">حذف</button>`:''}</td></tr>`).join('')}</table></div>`;
+ if(isT())h+=`<div class="card"><h2>تسجيل مصروف</h2><div class="row"><div><label>العنوان</label><input id="et"></div><div><label>التصنيف</label><select id="ec"><option>إدارية</option><option>اجتماعات</option><option>مساعدات</option><option>صيانة</option><option>أخرى</option></select></div><div><label>المبلغ (د.أ)</label><input id="ea" type="number" min="1"></div><div><label>التاريخ</label><input id="ed" type="date" value="2027-02-15"></div><div><label>الطريقة</label><select id="em"><option value="cash">كاش</option><option value="cliq">كليك</option></select></div><div><label>الإيصال / ملاحظة</label><input id="er" placeholder="رقم الفاتورة أو وصف الإيصال"></div></div><label>التفاصيل</label><textarea id="ed2"></textarea><button class="btn" onclick="addExp()">تسجيل المصروف</button><p><small>أي مصروف فوق 50 د.أ يحتاج موافقة رئيس الجمعية قبل اعتماده.</small></p></div>`;
+ return h;}
+async function addExp(){try{const r=await api('/api/expenses','POST',{title:document.getElementById('et').value,category:document.getElementById('ec').value,amount:+document.getElementById('ea').value,date:document.getElementById('ed').value,method:document.getElementById('em').value,receipt:document.getElementById('er').value,details:document.getElementById('ed2').value});await load();alert(r.needsApproval?'تم التسجيل — بانتظار موافقة الرئيس (فوق 50 د.أ)':'تم تسجيل المصروف');}catch(e){alert(e.message);}}
+async function approveExp(id){try{await api('/api/expenses/'+id+'/approve','POST',{});await load();}catch(e){alert(e.message);}}
+async function delExp(id){if(!confirm('حذف هذا المصروف؟'))return;try{await api('/api/expenses/'+id,'DELETE');await load();}catch(e){alert(e.message);}}
+function aidHTML(){const t=totals(YEAR);let h=`<div class="card"><h2>صندوق المساعدات المنفصل</h2><div class="grid"><div class="stat"><b>${fmt(t.aidIn)}</b><span>تبرعات داخلة</span></div><div class="stat"><b>${fmt(t.aidOut)}</b><span>مساعدات خارجة</span></div><div class="stat"><b>${fmt(t.aidBal)}</b><span>رصيد الصندوق</span></div></div><table><tr><th>النوع</th><th>المبلغ</th><th>التاريخ</th><th>البيان</th></tr>${S.aid.map(a=>`<tr><td>${a.kind==='in'?'تبرع':'مساعدة'}</td><td>${a.amount}</td><td>${esc(a.date)}</td><td>${esc(a.note)}</td></tr>`).join('')}</table></div>`;
+ if(isT())h+=`<div class="card"><h2>تسجيل حركة في صندوق المساعدات</h2><div class="row"><div><label>النوع</label><select id="ak"><option value="in">تبرع داخل</option><option value="out">مساعدة خارجة</option></select></div><div><label>المبلغ</label><input id="aa" type="number"></div><div><label>التاريخ</label><input id="ad" type="date" value="2027-02-15"></div><div><label>البيان</label><input id="an"></div></div><button class="btn" onclick="addAid()">تسجيل</button></div>`;
+ return h;}
+async function addAid(){try{await api('/api/aid','POST',{kind:document.getElementById('ak').value,amount:+document.getElementById('aa').value,date:document.getElementById('ad').value,note:document.getElementById('an').value});await load();}catch(e){alert(e.message);}}
+function meetHTML(){let h=`<div class="card"><h2>محاضر الاجتماعات والقرارات</h2>${S.meetings.map(m=>`<div class="card"><b>${esc(m.title)}</b> — ${esc(m.date)}<br>${esc(m.decisions)}<br><small>الحضور: ${esc(m.attendees||'')}</small></div>`).join('')}</div>`;
+ if(isT())h+=`<div class="card"><h2>تسجيل محضر جديد</h2><div class="row"><div><label>العنوان</label><input id="mt"></div><div><label>التاريخ</label><input id="md" type="date" value="2027-03-01"></div><div><label>الحضور</label><input id="ma"></div></div><label>القرارات</label><textarea id="mdec"></textarea><button class="btn" onclick="addMeet()">تسجيل المحضر</button></div>`;
+ return h;}
+async function addMeet(){try{await api('/api/meetings','POST',{title:document.getElementById('mt').value,date:document.getElementById('md').value,attendees:document.getElementById('ma').value,decisions:document.getElementById('mdec').value});await load();}catch(e){alert(e.message);}}
+function repHTML(){const t=totals(YEAR);let h=`<div class="card"><h2>التقارير — ${YEAR}</h2><div class="grid">${MONTHS.map((m,i)=>{const inc=S.payments.filter(p=>p.year===YEAR&&p.month===i+1).reduce((a,p)=>a+p.amount,0);const exp=S.expenses.filter(e=>Number(e.date.slice(0,4))===YEAR&&Number(e.date.slice(5,7))===i+1).reduce((a,e)=>a+e.amount,0);return `<div class="stat"><b>${fmt(inc-exp)}</b><span>${m} — دخل ${inc} / مصروف ${exp}</span></div>`;}).join('')}</div><p>إجمالي السنة: دخل ${fmt(t.inc)} — مصروف ${fmt(t.exp)} — رصيد ${fmt(t.bal)}</p>
+<div class="no-print"><button class="btn" onclick="window.print()">🖨️ طباعة التقرير (PDF)</button> ${exportBtn('csv','📥 تصدير Excel (CSV)')} ${exportBtn('json','📥 نسخة احتياطية JSON')}</div></div>`;
+ h+=`<div class="card"><h2>ملخص واتساب الشهري — نموذج مجاني wa.me</h2><p>الزر يفتح واتساب العضو برسالة جاهزة، وأمين الصندوق يضغط «إرسال» داخل واتساب بنفسه. لا إرسال تلقائي، ولا Cloud API.</p>${S.members.filter(m=>!m.archived&&m.status==='active').map(m=>{const msg=`ملخص جمعية أبناء وأحفاد أبو خليفة — ${m.name}: اشتراكات ${YEAR} المدفوعة ${paidMonths(m.id,YEAR).length}/12، إجمالي إيرادات الجمعية ${t.inc} د.أ، الرصيد ${t.bal} د.أ.`;return `<div style="margin:4px 0">${esc(m.name)} — <a class="btn wa no-print" target="_blank" href="${waLink(m.phone,msg)}">💬 إرسال الملخص واتساب</a></div>`;}).join('')}</div>`;
+ return h;}
+function archHTML(){let h=`<div class="card"><h2>الأرشيف</h2><p>الأعضاء المنسحبون والموقوفون يُؤرشفون ولا يُحذفون أبداً — دفعاتهم تبقى في الحسابات. السنوات المغلقة تُقفل أمام أي إضافة أو تعديل أو حذف.</p><h3>الأعضاء المؤرشفون</h3>${S.members.filter(m=>m.archived).map(m=>`<div>${esc(m.name)} — دفعاته المحفوظة: ${S.payments.filter(p=>p.memberId===m.id).length} ${isT()?`<button class="btn ghost" onclick="restoreMember('${m.id}')">استعادة</button>`:''}</div>`).join('')||'<p>لا يوجد أعضاء مؤرشفون.</p>'}<h3>السنوات المغلقة</h3><p>${S.closedYears.join('، ')||'لا يوجد'}</p><h3>نسخ الأرشيف</h3>${S.archives.map(a=>`<div>${esc(a.kind)} — ${esc(a.ref)} — بواسطة ${esc(a.createdBy)} — ${esc(a.createdAt.slice(0,10))}</div>`).join('')||'<p>لا يوجد</p>'}</div>`;
+ if(isT())h+=`<div class="card"><h2>إجراءات الأرشفة (أمين الصندوق)</h2><div class="row"><div><label>أرشفة سنة</label><select id="ay">${[2027,2028].map(y=>`<option>${y}</option>`).join('')}</select></div></div><button class="btn" onclick="closeYear()">إغلاق وأرشفة السنة</button> <button class="btn ghost" onclick="reopenYear()">إعادة فتح السنة</button> <button class="btn" onclick="mkBackup()">إنشاء نسخة أرشيف كاملة</button> ${exportBtn('json','تنزيل قاعدة البيانات JSON')} ${exportBtn('csv','تنزيل الأرشيف Excel (CSV)')}<p><small>نسخة أمين الصندوق السابق لا تُحذف عند النقل — تُؤرشف.</small></p></div>`;
+ return h;}
+async function restoreMember(id){try{await api('/api/members/'+id+'/restore','POST',{});await load();}catch(e){alert(e.message);}}
+async function closeYear(){try{await api('/api/archive/year','POST',{year:+document.getElementById('ay').value});await load();alert('تم إغلاق وأرشفة السنة');}catch(e){alert(e.message);}}
+async function reopenYear(){try{await api('/api/archive/reopen','POST',{year:+document.getElementById('ay').value});await load();}catch(e){alert(e.message);}}
+async function mkBackup(){try{await api('/api/archive/backup','POST',{});await load();alert('تم إنشاء نسخة الأرشيف الكاملة');}catch(e){alert(e.message);}}
+function setHTML(){return `<div class="card"><h2>الإعدادات والتسليم</h2>
+<h3>دليل التشغيل (مختصر)</h3><ol><li>الدخول: العضو برقم هاتفه فقط، بدون رمز. أمين الصندوق والرئيس برقم الهاتف + رمز PIN.</li><li>يضيف الأعضاء، ويسجل الدفعات (كاش/كليك مع المرجع)، والمصروفات مع الإيصال.</li><li>المصروف فوق 50 د.أ ينتظر موافقة الرئيس.</li><li>التذكيرات والملخصات عبر زر واتساب wa.me — يفتح المحادثة برسالة جاهزة، وأمين الصندوق يرسل بنفسه.</li><li>نهاية السنة: أغلقها من تبويب الأرشيف، وصدر نسخة Excel + JSON.</li><li>لتثبيت التطبيق على الجوال: افتح الرابط في المتصفح (آيفون: مشاركة ← إضافة إلى الشاشة الرئيسية، أندرويد: القائمة ← إضافة إلى الشاشة الرئيسية / تثبيت التطبيق).</li></ol>
+<h3>نقل الملكية لأمين الصندوق</h3><p>النقل الكامل في ملف HANDOVER.md المرفق مع الكود. باختصار: 1) أمين الصندوق ينشئ حساب GitHub باسمه وينشر الكود على GitHub Pages. 2) ينشئ مشروع Supabase باسمه، ينفّذ supabase/schema.sql، ويضع Project URL وanon key في قسم إعداد Supabase أعلى الكود (لا service_role أبداً). 3) يكمل الإعداد الأولي (أمين الصندوق والرئيس الحقيقيان — الاسم والهاتف + رمز PIN لكل منهما). 4) البيانات في Supabase المشتركة تنتقل مع المشروع — وإن كانت في نسخة محلية فقط تُنقل عبر Table Editor من نسخة JSON الاحتياطية. 5) نسخة أحمد تُؤرشف ولا تُحذف.</p>
+${isTP()?`<h3>تغيير رمز PIN الخاص بي</h3><div class="row"><div><label>رمز PIN الجديد (4 أرقام على الأقل)</label><input id="newpin" type="password" inputmode="numeric" placeholder="••••"></div></div><button class="btn" onclick="changePin()">حفظ الرمز الجديد</button><p id="pin-msg" style="font-weight:600"></p>`:''}
+${isT()?`<h3>إعدادات أمين الصندوق</h3><button class="btn danger" onclick="resetAll()">مسح كل بيانات الجمعية والبدء من جديد</button><p><small>يمسح كل الأعضاء والدفعات والمصروفات نهائياً — من قاعدة البيانات المشتركة إن كانت مفعّلة — ويعيد شاشة الإعداد الأولي. صدر نسخة احتياطية JSON أولاً إن احتجت البيانات.</small></p>`:''}
+<h3>سجل التدقيق (آخر الإجراءات)</h3><table>${(S.audit||[]).slice(0,15).map(a=>`<tr><td>${esc(a.at.slice(0,16).replace('T',' '))}</td><td>${esc(a.by)}</td><td>${esc(a.action)}</td></tr>`).join('')}</table></div>`;}
+async function changePin(){const el=document.getElementById('newpin'),msg=document.getElementById('pin-msg');try{await api('/api/pin','POST',{pin:el.value.trim()});msg.style.color='green';msg.textContent='تم حفظ رمز PIN الجديد.';el.value='';}catch(e){msg.style.color='red';msg.textContent=e.message;}}
+async function resetAll(){if(!confirm('مسح كل بيانات الجمعية نهائياً والبدء من جديد؟ لا يمكن التراجع.'))return;if(SHARED_MODE&&SB_CONFIGURED){try{await sbDeleteState();}catch(e){alert('تعذّر مسح البيانات المشتركة — تحقق من الإنترنت وحاول مجدداً');return;}}localStorage.removeItem(LOCAL_KEY);localStorage.removeItem('jamiyat-user');S=null;USER=null;LOCAL=false;SHARED_MODE=false;MENU_OPEN=false;load();}
+(function(){const u=localStorage.getItem('jamiyat-user');if(u){try{USER=JSON.parse(u);}catch(e){}}render();load();})();
+</script>
+</body></html>
