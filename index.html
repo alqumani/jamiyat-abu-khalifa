@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>جمعية أبناء وأحفاد أبو خليفة</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f5132">
+<meta name="theme-color" content="#173f5f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
-*{box-sizing:border-box} html,body{overflow-x:clip} @supports not (overflow:clip){html,body{overflow-x:hidden}} body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:300;margin:0;background:#f3f5f2;color:#1a2b20;overflow-x:hidden}
-header{background:#0f5132;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:60;width:100%}
+*{box-sizing:border-box} html,body{overflow-x:clip} @supports not (overflow:clip){html,body{overflow-x:hidden}} body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:300;margin:0;background:#f6f7f9;color:#1a2b20;overflow-x:hidden}
+header{background:linear-gradient(135deg,#10283f 0%,#173f5f 55%,#1f567f 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:60;width:100%}
 header h1{margin:0;font-size:19px} header p{margin:2px 0 0;font-size:12px;opacity:.85}
 nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:58px;z-index:50;width:100%}
-.nav-current{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#0f5132}
+.nav-current{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#173f5f}
 .nav-current svg{flex:none}
-.menu-btn{border:1px solid #0f5132;background:#fff;color:#0f5132;border-radius:20px;padding:7px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+.menu-btn{border:1px solid #173f5f;background:#fff;color:#173f5f;border-radius:20px;padding:7px 14px;font-family:inherit;font-size:14px;cursor:pointer}
 #menu-backdrop{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.22);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #menu-backdrop.show{display:block}
 .menu{position:absolute;top:calc(100% + 6px);right:8px;width:210px;max-width:56vw;z-index:20;background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:6px;max-height:60vh;overflow-y:auto;display:flex;flex-direction:column}
 .menu button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#1a2b20;text-align:right;padding:10px 12px;border-radius:8px;font-family:inherit;font-size:15px;cursor:pointer;width:100%;white-space:nowrap}
 .menu button svg{flex:none}
 .menu button:hover{background:#f2f7f2}
-.menu button.on{background:#e6f2e6;color:#0f5132;font-weight:600}
+.menu button.on{background:#e6f2e6;color:#173f5f;font-weight:600}
 main{max-width:1000px;width:100%;margin:0 auto;padding:14px}
 .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0001;overflow-x:auto}
 h2{margin:0 0 10px;font-size:18px} h3{margin:12px 0 6px;font-size:16px}
@@ -36,26 +36,26 @@ th{background:#f7f7f7} .badge{display:inline-block;padding:2px 8px;border-radius
 .paid{background:#d4edda}.late{background:#f8d7da}.unpaid{background:#fff3cd}.pre{background:#d1ecf1}
 input,select,textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;font-family:inherit;font-size:15px;margin:4px 0}
 label{font-size:13px;color:#444}
-.btn{background:#0f5132;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;margin:4px 2px}
-.btn.ghost{background:#fff;color:#0f5132;border:1px solid #0f5132}
+.btn{background:#173f5f;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;margin:4px 2px}
+.btn.ghost{background:#fff;color:#173f5f;border:1px solid #173f5f}
 .btn.wa{background:#25D366}.btn.danger{background:#b00020}.btn:disabled{opacity:.5}
 .auth-wrap{max-width:480px;margin:24px auto 0}
 .auth-card{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 2px 12px #0002;text-align:center}
-.auth-title{margin:0;font-size:22px;color:#0f5132}
+.auth-title{margin:0;font-size:22px;color:#173f5f}
 .auth-sub{margin:6px 0 16px;font-size:14px;color:#555}
 .auth-tabs{display:flex;gap:8px;margin-bottom:16px}
-.auth-tab{flex:1;border:1px solid #0f5132;background:#fff;color:#0f5132;border-radius:10px;padding:11px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.auth-tab.on{background:#0f5132;color:#fff}
+.auth-tab{flex:1;border:1px solid #173f5f;background:#fff;color:#173f5f;border-radius:10px;padding:11px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.auth-tab.on{background:#173f5f;color:#fff}
 .auth-card label{display:block;text-align:right;font-size:14px;color:#333;margin-top:10px}
 .auth-card input{padding:13px 12px;font-size:17px}
 .auth-card .btn{width:100%;padding:13px;font-size:17px;margin:14px 0 4px}
 .auth-msg{margin:8px 0 0;font-weight:600;font-size:14px}
 .auth-msg.err{color:#b00020}
-.auth-msg.ok{color:#0f5132}
+.auth-msg.ok{color:#173f5f}
 .auth-note{margin:14px 0 0;font-size:12px;color:#666;text-align:right;line-height:1.7}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 /* ===== لوحة التحكم — نظام بطاقات احترافي ===== */
-.dash-hero{background:linear-gradient(135deg,#0f5132 0%,#14663f 55%,#1b7a4b 100%);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,81,50,.28);overflow:hidden}
+.dash-hero{background:linear-gradient(135deg,#10283f 0%,#173f5f 55%,#2a6ea3 100%);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(23,63,95,.28);overflow:hidden}
 .dash-hero h2{margin:0;font-size:21px;color:#fff}
 .dash-hero .hero-sub{margin:6px 0 0;font-size:14px;opacity:.92}
 .dash-hero .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
@@ -66,24 +66,24 @@ label{font-size:13px;color:#444}
 .dash-hero select option{color:#1a2b20}
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
 @media(min-width:700px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
-.kpi-card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(0,0,0,.07);border-top:4px solid #0f5132;display:flex;flex-direction:column;gap:8px;min-width:0}
-.kpi-card.k-inc{border-top-color:#1b7a4b}.kpi-card.k-exp{border-top-color:#b42318}.kpi-card.k-bal{border-top-color:#0f5132}.kpi-card.k-mem{border-top-color:#175cd3}
+.kpi-card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(0,0,0,.07);border:1px solid #e4e9f0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.kpi-card.k-inc{background:#e8f7ee}.kpi-card.k-exp{background:#fdeeee}.kpi-card.k-bal{background:#faf1de}.kpi-card.k-mem{background:#e9effc}
 .kpi-top{display:flex;align-items:center;gap:8px}
 .kpi-ico{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.kpi-ico.i-green{background:#e6f2e6}.kpi-ico.i-red{background:#fdecea}.kpi-ico.i-dark{background:#e6f2e6}.kpi-ico.i-blue{background:#e8effd}
+.kpi-ico.i-green{background:#e6f2e6}.kpi-ico.i-red{background:#fdecea}.kpi-ico.i-dark{background:#f3e8d2}.kpi-ico.i-blue{background:#e8effd}
 .kpi-label{font-size:13px;color:#555;font-weight:500;line-height:1.5}
 .kpi-value{font-size:24px;font-weight:600;color:#1a2b20;line-height:1.2;overflow-wrap:anywhere}
 .kpi-sub{font-size:12px;color:#777}
 .dash-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:700px){.dash-grid{grid-template-columns:1fr 1fr}}
 .dash-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:12px;overflow-x:auto}
-.dash-card h3{margin:0 0 12px;font-size:16px;color:#0f5132;display:flex;align-items:center;gap:8px}
+.dash-card h3{margin:0 0 12px;font-size:16px;color:#173f5f;display:flex;align-items:center;gap:8px}
 .dash-card h3 svg{flex:none}
 .progress-track{height:12px;background:#eef2ee;border-radius:8px;overflow:hidden;margin:10px 0 6px}
 .progress-fill{height:100%;background:linear-gradient(90deg,#14663f,#1b7a4b);border-radius:8px;transition:width .3s}
 .progress-nums{display:flex;justify-content:space-between;font-size:13px;color:#555}
 .qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.qa-btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid #dfe8df;background:#f7faf7;border-radius:12px;padding:14px 12px;font-family:inherit;font-size:14px;font-weight:600;color:#0f5132;cursor:pointer;text-align:right;width:100%}
+.qa-btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid #dfe8df;background:#f7faf7;border-radius:12px;padding:14px 12px;font-family:inherit;font-size:14px;font-weight:600;color:#173f5f;cursor:pointer;text-align:right;width:100%}
 .qa-btn:hover{background:#eef6ee}
 .qa-btn small{font-size:12px;color:#666;font-weight:400}
 .act-item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f0f0f0}
@@ -115,14 +115,14 @@ label{font-size:13px;color:#444}
 .btn,.menu-btn,.qa-btn,.kpi-card,.dash-card,.auth-tab{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 @media(hover:hover){
  .kpi-card:hover,.dash-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10)}
- .qa-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(15,81,50,.12)}
- .btn:hover{box-shadow:0 3px 10px rgba(15,81,50,.25)}
+ .qa-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(23,63,95,.12)}
+ .btn:hover{box-shadow:0 3px 10px rgba(23,63,95,.25)}
 }
 .progress-fill{transition:width .6s ease}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-@media print{*,*::before,*::after{animation:none!important;transition:none!important}.dash-hero{background:#fff!important;color:#000;border:1px solid #ccc;box-shadow:none}.dash-hero h2{color:#0f5132}.hero-chip{background:#eef6ee;color:#0f5132;border-color:#cfe3cf}.kpi-card,.dash-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}.dash-hero{background:#fff!important;color:#000;border:1px solid #ccc;box-shadow:none}.dash-hero h2{color:#173f5f}.hero-chip{background:#eef6ee;color:#173f5f;border-color:#cfe3cf}.kpi-card,.dash-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
 
 small{color:#666}.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius:8px;padding:10px;margin-bottom:12px}
 .demo{background:#fff3cd}
@@ -131,8 +131,8 @@ small{color:#666}.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius
 @media print{
  header,nav,#menu-backdrop,.menu,.no-print,.warn,.demo{display:none!important}
  body{background:#fff;font-size:13px}
- #print-header{display:block!important;text-align:center;border-bottom:2px solid #0f5132;padding-bottom:8px;margin-bottom:12px}
- #print-header h1{font-size:20px;color:#0f5132;margin:0}
+ #print-header{display:block!important;text-align:center;border-bottom:2px solid #173f5f;padding-bottom:8px;margin-bottom:12px}
+ #print-header h1{font-size:20px;color:#173f5f;margin:0}
  #print-header p{font-size:12px;color:#555;margin:3px 0 0}
  main{max-width:none;width:100%;padding:0}
  .card{box-shadow:none;border:1px solid #ccc;overflow:visible;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px;padding:10px}
@@ -149,7 +149,7 @@ small{color:#666}.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius
 </style>
 </head>
 <body>
-<header><h1>🌿 جمعية أبناء وأحفاد أبو خليفة</h1><p>اشتراك شهري 5 د.أ من كانون الثاني 2027 — الاستحقاق يوم 30 من كل شهر — كاش أو كليك</p></header>
+<header><h1>جمعية أبناء وأحفاد أبو خليفة</h1><p>النظام المالي والإداري — اشتراك شهري 5 د.أ من كانون الثاني 2027، الاستحقاق يوم 30 من كل شهر — كاش أو كليك</p></header>
 <nav id="tabs"></nav>
 <div id="menu-backdrop" onclick="MENU_OPEN=false;render()"></div>
 <div id="print-header"><h1>جمعية أبناء وأحفاد أبو خليفة</h1><p><span class="ph-tab"></span> — تاريخ الطباعة: <span class="ph-date"></span></p></div>
@@ -293,7 +293,7 @@ function reminderMsg(m,y,mo){let arrearsCount=0;for(let mm=1;mm<=12;mm++){if(sta
 </script>
 
 <script>
-const SVG=(inner)=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const SVG=(inner)=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#173f5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const ICONS={
 dash:SVG('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'),
 members:SVG('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
@@ -353,7 +353,7 @@ function setupHTML(){return `<div class="card"><h2>إعداد الجمعية ل�
 async function setupAssociation(){const g=id=>document.getElementById(id).value.trim();const tn=g('st-tname'),tp=g('st-tphone').replace(/[^0-9]/g,''),tpin=g('st-tpin');const err=m=>{document.getElementById('setup-err').textContent=m;};if(!tn)return err('أدخل اسم رئيس الجمعية وأمين الصندوق.');if(tp.length<9)return err('أدخل رقم هاتف صحيح (9 أرقام على الأقل).');if(tpin.length<4)return err('أدخل رمز PIN من 4 أرقام على الأقل.');const d=await loadStateForWrite();d.members=[{id:'m-treasurer',name:tn,phone:tp,pin:tpin,role:'treasurer',status:'active',joinedMonth:'2027-01',archived:false}];d.settings.treasurerPhone=tp;d.settings.presidentPhone=tp;localAudit(d,tn,'بدأ الجمعية — إعداد الرئيس وأمين الصندوق (شخص واحد)');await persistState(d);USER=null;render();}
 let AUTH_TAB='login';
 function showAuthTab(t){AUTH_TAB=t;const l=document.getElementById('tab-login'),r=document.getElementById('tab-reg');if(l)l.classList.toggle('on',t==='login');if(r)r.classList.toggle('on',t==='register');const pl=document.getElementById('panel-login'),pr=document.getElementById('panel-register');if(pl)pl.style.display=t==='login'?'':'none';if(pr)pr.style.display=t==='register'?'':'none';}
-function loginHTML(){return `<div class="auth-wrap"><div class="auth-card"><h2 class="auth-title">جمعية أبناء وأحفاد أبو خليفة</h2><p class="auth-sub">اشتراك شهري 5 دنانير — مستحق يوم 30 من كل شهر</p><div class="auth-tabs"><button id="tab-login" class="auth-tab ${AUTH_TAB==='login'?'on':''}" onclick="showAuthTab('login')">تسجيل الدخول</button><button id="tab-reg" class="auth-tab ${AUTH_TAB==='register'?'on':''}" onclick="showAuthTab('register')">تسجيل جديد</button></div><div id="panel-login" style="display:${AUTH_TAB==='login'?'':'none'}"><p id="login-hint" style="margin:0 0 4px;color:#555;font-size:14px">أدخل رقم هاتفك المسجل — يتعرف التطبيق على صفتك تلقائياً: عضو أو رئيس أو أمين صندوق.</p><label>رقم الهاتف</label><input id="ph" placeholder="07xxxxxxxx" inputmode="tel" autocomplete="tel" oninput="updateLoginPinVisibility()"><div id="pin-wrap" style="display:none"><label>رمز PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div><button class="btn" onclick="doLogin()">دخول</button><p id="err" class="auth-msg err"></p></div><div id="panel-register" style="display:${AUTH_TAB==='register'?'':'none'}"><p style="margin:0 0 4px;color:#555;font-size:14px">لست عضواً بعد؟ أرسل طلب تسجيل، وسيضيفك أمين الصندوق بعد الاعتماد.</p><p style="margin:0 0 10px;color:#0f5132;font-size:13px;font-weight:600">طريقتان للتسجيل: (1) تسجيل ذاتي من هنا — ترسل طلبك ويعتمده أمين الصندوق. (2) تسجيل يدوي — يضيفك أمين الصندوق مباشرة من تبويب الأعضاء.</p><label>الاسم الكامل</label><input id="rg-name" placeholder="اسمك الكامل"><label>رقم الهاتف</label><input id="rg-phone" placeholder="07xxxxxxxx" inputmode="tel" autocomplete="tel"><label>ملاحظة (اختياري)</label><input id="rg-note" placeholder="مثال: ابن فلان، أو رقم هاتف بديل"><button class="btn" onclick="submitRegistration()">إرسال طلب التسجيل</button><p id="reg-msg" class="auth-msg"></p></div><p class="auth-note">الدخول: العضو برقم هاتفه فقط، بدون رمز. أمين الصندوق والرئيس برقم الهاتف + رمز PIN. التطبيق يتعرف على صفتك من رقم هاتفك: أمين الصندوق يدير الجمعية، والرئيس يوافق على المصروفات فوق 50 د.أ، والعضو يرى اشتراكاته والتقارير العامة — لا إضافة ولا تعديل ولا حذف.</p></div></div>`;}
+function loginHTML(){return `<div class="auth-wrap"><div class="auth-card"><h2 class="auth-title">جمعية أبناء وأحفاد أبو خليفة</h2><p class="auth-sub">اشتراك شهري 5 دنانير — مستحق يوم 30 من كل شهر</p><div class="auth-tabs"><button id="tab-login" class="auth-tab ${AUTH_TAB==='login'?'on':''}" onclick="showAuthTab('login')">تسجيل الدخول</button><button id="tab-reg" class="auth-tab ${AUTH_TAB==='register'?'on':''}" onclick="showAuthTab('register')">تسجيل جديد</button></div><div id="panel-login" style="display:${AUTH_TAB==='login'?'':'none'}"><p id="login-hint" style="margin:0 0 4px;color:#555;font-size:14px">أدخل رقم هاتفك المسجل — يتعرف التطبيق على صفتك تلقائياً: عضو أو رئيس أو أمين صندوق.</p><label>رقم الهاتف</label><input id="ph" placeholder="07xxxxxxxx" inputmode="tel" autocomplete="tel" oninput="updateLoginPinVisibility()"><div id="pin-wrap" style="display:none"><label>رمز PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div><button class="btn" onclick="doLogin()">دخول</button><p id="err" class="auth-msg err"></p></div><div id="panel-register" style="display:${AUTH_TAB==='register'?'':'none'}"><p style="margin:0 0 4px;color:#555;font-size:14px">لست عضواً بعد؟ أرسل طلب تسجيل، وسيضيفك أمين الصندوق بعد الاعتماد.</p><p style="margin:0 0 10px;color:#173f5f;font-size:13px;font-weight:600">طريقتان للتسجيل: (1) تسجيل ذاتي من هنا — ترسل طلبك ويعتمده أمين الصندوق. (2) تسجيل يدوي — يضيفك أمين الصندوق مباشرة من تبويب الأعضاء.</p><label>الاسم الكامل</label><input id="rg-name" placeholder="اسمك الكامل"><label>رقم الهاتف</label><input id="rg-phone" placeholder="07xxxxxxxx" inputmode="tel" autocomplete="tel"><label>ملاحظة (اختياري)</label><input id="rg-note" placeholder="مثال: ابن فلان، أو رقم هاتف بديل"><button class="btn" onclick="submitRegistration()">إرسال طلب التسجيل</button><p id="reg-msg" class="auth-msg"></p></div><p class="auth-note">الدخول: العضو برقم هاتفه فقط، بدون رمز. أمين الصندوق والرئيس برقم الهاتف + رمز PIN. التطبيق يتعرف على صفتك من رقم هاتفك: أمين الصندوق يدير الجمعية، والرئيس يوافق على المصروفات فوق 50 د.أ، والعضو يرى اشتراكاته والتقارير العامة — لا إضافة ولا تعديل ولا حذف.</p></div></div>`;}
 async function submitRegistration(){const msg=document.getElementById('reg-msg');const set=(t,ok)=>{if(msg){msg.textContent=t;msg.className='auth-msg '+(ok?'ok':'err');}};const name=document.getElementById('rg-name').value.trim();const phone=document.getElementById('rg-phone').value.trim();const note=document.getElementById('rg-note').value.trim();try{await api('/api/registrations','POST',{name,phone,note});set('تم استلام طلبك — سيضيفك أمين الصندوق وسيخبرك.',true);document.getElementById('rg-name').value='';document.getElementById('rg-phone').value='';document.getElementById('rg-note').value='';}catch(e){set(e.message,false);}}
 let REG_MSG='',REG_MSG_OK=true;
 async function approveRegistration(id){try{await api('/api/registrations/'+id+'/approve','POST',{});await load();REG_MSG='تم اعتماد الطلب وإضافة العضو — يستطيع الدخول برقم هاتفه فقط.';REG_MSG_OK=true;TAB='members';render();}catch(e){REG_MSG=e.message;REG_MSG_OK=false;TAB='members';render();}}
