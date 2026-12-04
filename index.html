@@ -36,7 +36,7 @@ th{background:#f7f7f7} .badge{display:inline-block;padding:2px 8px;border-radius
 .paid{background:#d4edda}.late{background:#f8d7da}.unpaid{background:#fff3cd}.pre{background:#d1ecf1}
 input,select,textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;font-family:inherit;font-size:15px;margin:4px 0}
 label{font-size:13px;color:#444}
-.btn{background:#173f5f;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;margin:4px 2px}
+.btn{display:inline-block;text-decoration:none;background:#173f5f;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;margin:4px 2px}
 .btn.ghost{background:#fff;color:#173f5f;border:1px solid #173f5f}
 .btn.wa{background:#25D366}.btn.danger{background:#b00020}.btn:disabled{opacity:.5}
 .auth-wrap{max-width:480px;margin:24px auto 0}
@@ -130,7 +130,7 @@ small{color:#666}.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius
 @page{size:A4 landscape;margin:12mm}
 #print-header{display:none}
 @media print{
- header,nav,#menu-backdrop,.menu,.no-print,.warn,.demo{display:none!important}
+ header,nav,#menu-backdrop,.menu,.no-print,.warn,.demo,.back-fab,a.btn,button.btn,select{display:none!important}
  body{background:#fff;font-size:13px}
  #print-header{display:block!important;text-align:center;border-bottom:2px solid #173f5f;padding-bottom:8px;margin-bottom:12px}
  #print-header h1{font-size:20px;color:#173f5f;margin:0}
@@ -339,7 +339,7 @@ function render(){
  if(!USER){app.innerHTML=(LOCAL?localBanner():'')+loginHTML();return;}
  let h='';
  if(LOCAL) h+=localBanner();
- if(TAB!=='dash') h+=`<div class="card"><b>مرحباً ${esc(USER.name)}</b> — ${USER.role==='treasurer'?'رئيس الجمعية وأمين الصندوق':USER.role==='president'?'رئيس الجمعية':'عضو'} — ${esc(USER.phone)} <button class="btn ghost no-print" onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">تسجيل الخروج</button> ${SHARED_MODE?'<small>متصل — بيانات مشتركة بين جميع الأجهزة</small>':S.mode==='local'?'<small>وضع محلي — محفوظ على هذا الجهاز فقط</small>':''}</div>`;
+ if(TAB!=='dash') h+=`<div class="card no-print"><b>مرحباً ${esc(USER.name)}</b> — ${USER.role==='treasurer'?'رئيس الجمعية وأمين الصندوق':USER.role==='president'?'رئيس الجمعية':'عضو'} — ${esc(USER.phone)} <button class="btn ghost no-print" onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">تسجيل الخروج</button> ${SHARED_MODE?'<small>متصل — بيانات مشتركة بين جميع الأجهزة</small>':S.mode==='local'?'<small>وضع محلي — محفوظ على هذا الجهاز فقط</small>':''}</div>`;
  if(TAB==='dash') h+=dashHTML();
  if(TAB==='members') h+=membersHTML();
  if(TAB==='subs') h+=subsHTML();
@@ -350,7 +350,7 @@ function render(){
  if(TAB==='arch') h+=archHTML();
  if(TAB==='set') h+=setHTML();
  const ph=document.getElementById('print-header');
- if(ph){ph.querySelector('.ph-tab').textContent=(TABS.find(([k])=>k===TAB)||TABS[0])[1]+' — '+YEAR;ph.querySelector('.ph-date').textContent=new Date().toLocaleDateString('ar-JO',{year:'numeric',month:'long',day:'numeric'});}
+ if(ph){ph.querySelector('.ph-tab').textContent=(TABS.find(([k])=>k===TAB)||TABS[0])[1]+' — '+YEAR;ph.querySelector('.ph-date').textContent=new Date().toLocaleDateString('ar-JO',{year:'numeric',month:'long',day:'numeric'})+' — '+new Date().toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'});}
  if(USER&&TAB!=='dash') h+=`<button class="back-fab no-print" onclick="goBack()" aria-label="رجوع للرئيسية">→</button>`;
  app.innerHTML=h;
  if(MOTION_ON)runMotion();
@@ -487,7 +487,7 @@ async function reportPdf(){var btn=document.getElementById('pdf-btn');if(typeof 
 function repHTML(){const t=totals(YEAR);let h=`<div class="card" id="rep-main"><h2>التقارير — ${YEAR}</h2><div class="grid">${MONTHS.map((m,i)=>{const inc=S.payments.filter(p=>p.year===YEAR&&p.month===i+1).reduce((a,p)=>a+p.amount,0);const exp=S.expenses.filter(e=>Number(e.date.slice(0,4))===YEAR&&Number(e.date.slice(5,7))===i+1).reduce((a,e)=>a+e.amount,0);return `<div class="stat"><b>${fmt(inc-exp)}</b><span>${m} — دخل ${inc} / مصروف ${exp}</span></div>`;}).join('')}</div><p>إجمالي السنة: دخل ${fmt(t.inc)} — مصروف ${fmt(t.exp)} — رصيد ${fmt(t.bal)}</p>
 <div class="no-print"><button class="btn" id="pdf-btn" onclick="reportPdf()">📄 إرسال / حفظ PDF</button> <button class="btn" onclick="window.print()">🖨️ طباعة التقرير (PDF)</button> ${exportBtn('csv','📥 تصدير Excel (CSV)')} ${exportBtn('json','📥 نسخة احتياطية JSON')}</div></div>`;
  const waTargets=isT()?S.members.filter(m=>!m.archived&&m.status==='active'):S.members.filter(m=>m.id===USER.id);
- h+=`<div class="card"><h2>ملخص واتساب الشهري — نموذج مجاني wa.me</h2><p>${isT()?'الزر يفتح واتساب العضو برسالة جاهزة، وأمين الصندوق يضغط «إرسال» داخل واتساب بنفسه. لا إرسال تلقائي، ولا Cloud API.':'الزر يفتح واتسابك بملخص اشتراكاتك جاهزاً، وبتختار أنت لمين تبعثه: لنفسك أو لأي شخص حابب تفرجيه ملخصك. ملخصك إلك، ولا يظهر لك ملخص أي عضو آخر.'}</p>${waTargets.map(m=>{const msg=`ملخص جمعية أبناء وأحفاد أبو خليفة — ${m.name}: اشتراكات ${YEAR} المدفوعة ${paidMonths(m.id,YEAR).length}/12، إجمالي إيرادات الجمعية ${t.inc} د.أ، الرصيد ${t.bal} د.أ.`;return `<div style="margin:4px 0">${esc(m.name)} — <a class="btn wa no-print" target="_blank" href="${isT()?waLink(m.phone,msg):'https://wa.me/?text='+encodeURIComponent(msg)}">${isT()?'💬 إرسال الملخص واتساب':'💬 مشاركة ملخصي واتساب'}</a></div>`;}).join('')}</div>`;
+ h+=`<div class="card no-print"><h2>ملخص واتساب الشهري — نموذج مجاني wa.me</h2><p>${isT()?'الزر يفتح واتساب العضو برسالة جاهزة، وأمين الصندوق يضغط «إرسال» داخل واتساب بنفسه. لا إرسال تلقائي، ولا Cloud API.':'الزر يفتح واتسابك بملخص اشتراكاتك جاهزاً، وبتختار أنت لمين تبعثه: لنفسك أو لأي شخص حابب تفرجيه ملخصك. ملخصك إلك، ولا يظهر لك ملخص أي عضو آخر.'}</p>${waTargets.map(m=>{const msg=`ملخص جمعية أبناء وأحفاد أبو خليفة — ${m.name}: اشتراكات ${YEAR} المدفوعة ${paidMonths(m.id,YEAR).length}/12، إجمالي إيرادات الجمعية ${t.inc} د.أ، الرصيد ${t.bal} د.أ.`;return `<div style="margin:4px 0">${esc(m.name)} — <a class="btn wa no-print" target="_blank" href="${isT()?waLink(m.phone,msg):'https://wa.me/?text='+encodeURIComponent(msg)}">${isT()?'💬 إرسال الملخص واتساب':'💬 مشاركة ملخصي واتساب'}</a></div>`;}).join('')}</div>`;
  return h;}
 function archHTML(){let h=`<div class="card"><h2>الأرشيف</h2><p>الأعضاء المنسحبون والموقوفون يُؤرشفون ولا يُحذفون أبداً — دفعاتهم تبقى في الحسابات. السنوات المغلقة تُقفل أمام أي إضافة أو تعديل أو حذف.</p><h3>الأعضاء المؤرشفون</h3>${S.members.filter(m=>m.archived).map(m=>`<div>${esc(m.name)} — دفعاته المحفوظة: ${S.payments.filter(p=>p.memberId===m.id).length} ${isT()?`<button class="btn ghost" onclick="restoreMember('${m.id}')">استعادة</button>`:''}</div>`).join('')||'<p>لا يوجد أعضاء مؤرشفون.</p>'}<h3>السنوات المغلقة</h3><p>${S.closedYears.join('، ')||'لا يوجد'}</p><h3>نسخ الأرشيف</h3>${S.archives.map(a=>`<div>${esc(a.kind)} — ${esc(a.ref)} — بواسطة ${esc(a.createdBy)} — ${esc(a.createdAt.slice(0,10))}</div>`).join('')||'<p>لا يوجد</p>'}</div>`;
  if(isT())h+=`<div class="card"><h2>إجراءات الأرشفة (أمين الصندوق)</h2><div class="row"><div><label>أرشفة سنة</label><select id="ay">${[2027,2028].map(y=>`<option>${y}</option>`).join('')}</select></div></div><button class="btn" onclick="closeYear()">إغلاق وأرشفة السنة</button> <button class="btn ghost" onclick="reopenYear()">إعادة فتح السنة</button> <button class="btn" onclick="mkBackup()">إنشاء نسخة أرشيف كاملة</button> ${exportBtn('json','تنزيل قاعدة البيانات JSON')} ${exportBtn('csv','تنزيل الأرشيف Excel (CSV)')}<p><small>نسخة أمين الصندوق السابق لا تُحذف عند النقل — تُؤرشف.</small></p></div>`;
