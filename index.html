@@ -157,6 +157,7 @@ small{color:#666}.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius
 <main id="app"><p>جارٍ فتح التطبيق… إذا بقيت هذه الرسالة، حدّث الصفحة.</p></main>
 <script>
 let S=null, USER=null, TAB='dash', MENU_OPEN=false, YEAR=2027, LOAD_ERR='', LOAD_STATE='loading';
+let LAST_TAB=TAB;try{history.replaceState({tab:TAB},'');}catch(e){}window.addEventListener('popstate',function(e){try{if(e&&e.state&&e.state.tab&&TABS.some(function(x){return x[0]===e.state.tab;})){TAB=e.state.tab;LAST_TAB=TAB;MENU_OPEN=false;try{window.scrollTo(0,0);}catch(_){}render();}}catch(_){}});
 const MONTHS=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
 const isT=()=>USER&&(USER.role==='treasurer');
 const isP=()=>USER&&(USER.role==='president');
@@ -312,6 +313,7 @@ let PREV_TAB=null,MOTION_ON=false;
 function runMotion(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const app=document.getElementById('app');if(!app)return;app.classList.add('page-enter');const fills=app.querySelectorAll('.progress-fill[data-w]');fills.forEach(f=>{const w=f.getAttribute('data-w');f.style.width='0%';requestAnimationFrame(()=>{requestAnimationFrame(()=>{f.style.width=w+'%';});});});const vals=app.querySelectorAll('.kpi-value[data-count]');vals.forEach(el=>{const target=Number(el.getAttribute('data-count')||0);const total=el.getAttribute('data-total');const kind=el.getAttribute('data-kind');const dur=600,t0=performance.now();const fmtN=n=>kind==='money'?Number(n).toLocaleString('en')+' د.أ':(total!=null?n+' / '+total:String(n));if(target===0)return;const step=now=>{const p=Math.min(1,(now-t0)/dur);const e=1-Math.pow(1-p,3);el.textContent=fmtN(Math.round(target*e));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}catch(e){}}
 function render(){
  MOTION_ON=TAB!==PREV_TAB;PREV_TAB=TAB;
+ if(TAB!==LAST_TAB){try{history.pushState({tab:TAB},'');}catch(e){}LAST_TAB=TAB;}
  const nav=document.getElementById('tabs');
  // التبويبات تظهر فقط بعد تسجيل الدخول — قبل الدخول تظهر الترويسة وشاشة الدخول فقط.
  // شريط تنقل واحد: اسم القسم الحالي + زر قائمة منسدلة (نص فقط، بدون إيموجي).
