@@ -315,6 +315,7 @@ function runMotion(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-moti
 function render(){
  MOTION_ON=TAB!==PREV_TAB;PREV_TAB=TAB;
  if(navKey()!==LAST_NAV){try{history.pushState({tab:TAB,month:MONTH_VIEW,detail:DETAIL_VIEW},'');}catch(e){}LAST_NAV=navKey();}LAST_TAB=TAB;
+ if(USER&&TAB==='set'&&!(isT()||isP())){TAB='dash';LAST_NAV=navKey();}
  const nav=document.getElementById('tabs');
  // التبويبات تظهر فقط بعد تسجيل الدخول — قبل الدخول تظهر الترويسة وشاشة الدخول فقط.
  // شريط تنقل واحد: اسم القسم الحالي + زر قائمة منسدلة (نص فقط، بدون إيموجي).
@@ -323,7 +324,7 @@ function render(){
   const curKey=(TABS.find(([k])=>k===TAB)||TABS[0])[0];
   const cur=(TABS.find(([k])=>k===TAB)||TABS[0])[1];
   nav.innerHTML=`${TAB!=='dash'?`<button class="menu-btn" onclick="goBack()">→ رجوع</button>`:''}<button class="menu-btn" onclick="MENU_OPEN=!MENU_OPEN;render()">☰ القائمة</button><span class="nav-current">${ICONS[curKey]}<span>${cur}</span></span>`
-   +(MENU_OPEN?`<div class="menu">${TABS.map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';MENU_OPEN=false;DETAIL_VIEW=null;PRINT_LABEL='';render()">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>`:'');
+   +(MENU_OPEN?`<div class="menu">${TABS.filter(([k])=>k!=='set'||isT()||isP()).map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';MENU_OPEN=false;DETAIL_VIEW=null;PRINT_LABEL='';render()">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>`:'');
  }
  // الغطاء الخلفي المموّه: عنصر مستقل في body (خارج سياق nav) حتى يعمل blur على المحتوى فعلاً؛ الترويسة وشريط التنقل فوقه.
  document.getElementById('menu-backdrop').classList.toggle('show', !!(USER&&MENU_OPEN));
