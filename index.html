@@ -288,7 +288,7 @@ function loadNotice(){if(LOAD_STATE==='error')return `<div class="warn">⚠️ �
 function memberName(id){const m=S.members.find(x=>x.id===id);return m?m.name:id;}
 function paidMonths(mid,y){return S.payments.filter(p=>p.memberId===mid&&p.year===y).map(p=>p.month);}
 function statusOf(m,y,mo){const p=S.payments.find(p=>p.memberId===m.id&&p.year===y&&p.month===mo);if(p)return p.advance?'prepaid':'paid';const today=new Date();const due=new Date(y,mo,30);return (y<today.getFullYear()||(y===today.getFullYear()&&mo<today.getMonth()+1)||(y===today.getFullYear()&&mo===today.getMonth()+1&&today.getDate()>30))?'late':'unpaid';}
-function waLink(phone,msg){return 'https://wa.me/'+phone.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(msg);}
+function waLink(phone,msg){let p=String(phone||'').replace(/[^0-9]/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.startsWith('962')){}else if(p.startsWith('0'))p='962'+p.slice(1);else if(p.length===9&&p.startsWith('7'))p='962'+p;return 'https://wa.me/'+p+'?text='+encodeURIComponent(msg);}
 function reminderMsg(m,y,mo){let arrearsCount=0;for(let mm=1;mm<=12;mm++){if(statusOf(m,y,mm)==='late'||statusOf(m,y,mm)==='unpaid')arrearsCount++;}return `السلام عليكم ${m.name}، تذكير من جمعية أبناء وأحفاد أبو خليفة: اشتراك ${MONTHS[mo-1]} ${y} بقيمة 5 دنانير، مستحق يوم 30.${arrearsCount?` المتأخر عليك: ${arrearsCount} ${arrearsCount===1?'شهر':arrearsCount===2?'شهران':'أشهر'} (${arrearsCount*5} د.أ).`:''} الدفع كاش أو كليك (ALQUMANI3). شكراً لكم.`;}
 </script>
 
