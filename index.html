@@ -184,8 +184,8 @@ const LOCAL_KEY='jamiyat-local-state-v1';
 function localBanner(){return `<div class="warn" style="background:#ffe0e0;border-color:#e57373">⚠️ <b>البيانات محفوظة على هذا الجهاز فقط</b> — ولا تظهر للأعضاء الآخرين — للإنتاج المشترك يلزم خادم مشترك.</div>`;}
 function localSeed(){return {version:1,demo:false,fee:5,settings:{name:'جمعية أبناء وأحفاد أبو خليفة',dueDay:30,startYear:2027,currency:'د.أ',treasurerPhone:'',presidentPhone:''},
 members:[],registrations:[],payments:[],expenses:[],aid:[],meetings:[],archives:[],closedYears:[],audit:[{id:'au-1',at:new Date().toISOString(),by:'النظام',action:'إنشاء الجمعية'}]};}
-// أي حالة محفوظة من النسخة التجريبية تُهمل ويُبدأ من جديد: demo=true، أو أي عضو تجريبي (الهاتفان الوهميان 0790000001/0790000002 أو اسم فيه «تجريبي»).
-function isDemoState(d){if(!d)return true;if(d.demo===true)return true;return (d.members||[]).some(m=>m.phone==='0790000001'||m.phone==='0790000002'||/تجريبي/.test(m.name||''));}
+// أي حالة محفوظة من النسخة التجريبية تُهمل ويُبدأ من جديد: demo=true فقط. (أُزيل الفحص القديم على اسم/هاتف العضو — كان يمسح كل بيانات الجمعية إذا احتوى اسم أي عضو كلمة «تجريبي».)
+function isDemoState(d){if(!d)return true;return d.demo===true;}
 function needsSetup(){return !S||!S.members.some(m=>m.role==='treasurer'&&!m.archived);}
 function localLoad(){try{const raw=localStorage.getItem(LOCAL_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.members)&&!isDemoState(d))return d;}}catch(e){}const d=localSeed();localSave(d);return d;}
 function localSave(d){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(d));}catch(e){}}
