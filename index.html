@@ -315,7 +315,7 @@ function runMotion(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-moti
 function render(){
  MOTION_ON=TAB!==PREV_TAB;PREV_TAB=TAB;
  if(navKey()!==LAST_NAV){try{history.pushState({tab:TAB,month:MONTH_VIEW,detail:DETAIL_VIEW},'');}catch(e){}LAST_NAV=navKey();}LAST_TAB=TAB;
- if(USER&&TAB==='set'&&!(isT()||isP())){TAB='dash';LAST_NAV=navKey();}
+ if(USER&&(TAB==='set'||TAB==='arch')&&!(isT()||isP())){TAB='dash';LAST_NAV=navKey();}
  const nav=document.getElementById('tabs');
  // التبويبات تظهر فقط بعد تسجيل الدخول — قبل الدخول تظهر الترويسة وشاشة الدخول فقط.
  // شريط تنقل واحد: اسم القسم الحالي + زر قائمة منسدلة (نص فقط، بدون إيموجي).
@@ -324,7 +324,7 @@ function render(){
   const curKey=(TABS.find(([k])=>k===TAB)||TABS[0])[0];
   const cur=(TABS.find(([k])=>k===TAB)||TABS[0])[1];
   nav.innerHTML=`${TAB!=='dash'?`<button class="menu-btn" onclick="goBack()">→ رجوع</button>`:''}<button class="menu-btn" onclick="MENU_OPEN=!MENU_OPEN;render()">☰ القائمة</button><span class="nav-current">${ICONS[curKey]}<span>${cur}</span></span>`
-   +(MENU_OPEN?`<div class="menu">${TABS.filter(([k])=>k!=='set'||isT()||isP()).map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';MENU_OPEN=false;DETAIL_VIEW=null;PRINT_LABEL='';render()">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>`:'');
+   +(MENU_OPEN?`<div class="menu">${TABS.filter(([k])=>(k!=='set'&&k!=='arch')||isT()||isP()).map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';MENU_OPEN=false;DETAIL_VIEW=null;PRINT_LABEL='';render()">${ICONS[k]}<span>${l}</span></button>`).join('')}<button onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">${SVG('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>')}<span>تسجيل الخروج</span></button></div>`:'');
  }
  // الغطاء الخلفي المموّه: عنصر مستقل في body (خارج سياق nav) حتى يعمل blur على المحتوى فعلاً؛ الترويسة وشريط التنقل فوقه.
  document.getElementById('menu-backdrop').classList.toggle('show', !!(USER&&MENU_OPEN));
@@ -340,7 +340,7 @@ function render(){
  if(!USER){app.innerHTML=(LOCAL?localBanner():'')+loginHTML();return;}
  let h='';
  if(LOCAL) h+=localBanner();
- if(TAB!=='dash') h+=`<div class="card no-print"><b>مرحباً ${esc(USER.name)}</b> — ${USER.role==='treasurer'?'رئيس الجمعية وأمين الصندوق':USER.role==='president'?'رئيس الجمعية':'عضو'} — ${esc(USER.phone)} <button class="btn ghost no-print" onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">تسجيل الخروج</button> ${SHARED_MODE?'<small>متصل — بيانات مشتركة بين جميع الأجهزة</small>':S.mode==='local'?'<small>وضع محلي — محفوظ على هذا الجهاز فقط</small>':''}</div>`;
+ if(TAB!=='dash') h+=`<div class="card no-print"><b>مرحباً ${esc(USER.name)}</b> — ${USER.role==='treasurer'?'رئيس الجمعية وأمين الصندوق':USER.role==='president'?'رئيس الجمعية':'عضو'} — ${esc(USER.phone)} ${SHARED_MODE?'<small>متصل</small>':S.mode==='local'?'<small>وضع محلي — محفوظ على هذا الجهاز فقط</small>':''}</div>`;
  if(TAB==='dash') h+=(DETAIL_VIEW==='expenses'?expDetailHTML():DETAIL_VIEW==='payers'?payersHTML():dashHTML());
  if(TAB==='members') h+=membersHTML();
  if(TAB==='subs') h+=subsHTML();
@@ -397,7 +397,7 @@ function dashHTML(){
  const go=(tab,label,sub,icon)=>`<button class="qa-btn" onclick="TAB='${tab}';MENU_OPEN=false;render()">${icon}<span>${label}</span><small>${sub}</small></button>`;
  let h='';
  // بطاقة الترحيب
- h+=`<div class="dash-hero${MOTION_ON?' m-hero':''}"><h2>مرحباً، ${esc(USER.name)}</h2><p class="hero-sub">جمعية أبناء وأحفاد أبو خليفة — السنة المالية ${YEAR}${S.closedYears.includes(YEAR)?' — مغلقة ومؤرشفة':''}</p><div class="hero-meta"><span class="hero-chip">${heroRoleIcon}${roleLabel}</span><span class="hero-chip">${esc(USER.phone)}</span>${SHARED_MODE?'<span class="hero-chip">متصل — بيانات مشتركة بين جميع الأجهزة</span>':'<span class="hero-chip">وضع محلي — محفوظ على هذا الجهاز فقط</span>'}<select onchange="YEAR=+this.value;render()" aria-label="السنة">${[2027,2028,2029].map(v=>`<option value="${v}" ${v===YEAR?'selected':''}>${v}</option>`).join('')}</select><button class="btn ghost no-print" onclick="USER=null;MENU_OPEN=false;localStorage.removeItem('jamiyat-user');render()">تسجيل الخروج</button></div></div>`;
+ h+=`<div class="dash-hero${MOTION_ON?' m-hero':''}"><h2>مرحباً، ${esc(USER.name)}</h2><p class="hero-sub">جمعية أبناء وأحفاد أبو خليفة — السنة المالية ${YEAR}${S.closedYears.includes(YEAR)?' — مغلقة ومؤرشفة':''}</p><div class="hero-meta"><span class="hero-chip">${heroRoleIcon}${roleLabel}</span><span class="hero-chip">${esc(USER.phone)}</span>${SHARED_MODE?'<span class="hero-chip">متصل</span>':'<span class="hero-chip">وضع محلي — محفوظ على هذا الجهاز فقط</span>'}<select onchange="YEAR=+this.value;render()" aria-label="السنة">${[2027,2028,2029].map(v=>`<option value="${v}" ${v===YEAR?'selected':''}>${v}</option>`).join('')}</select></div></div>`;
  // بطاقات المؤشرات الأربعة
  const payCount=S.payments.filter(p=>p.year===YEAR).length;
  const expCount=S.expenses.filter(e=>Number(String(e.date).slice(0,4))===YEAR).length;
@@ -465,7 +465,7 @@ async function archiveMember(id){if(!confirm('أرشفة هذا العضو؟ ي�
 
 <script>
 function subsHTML(){const y=YEAR;let h=`<div class="card"><h2>الاشتراكات — ${y}</h2><label>السنة</label><select onchange="YEAR=+this.value;render()">${[2027,2028,2029].map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select>`;
- if(!isT()){h+=`<p>عرض اشتراكاتك أنت فقط (عضو — اطلاع بدون تعديل).</p><p>للدفع: كاش، أو كليك على <b>ALQUMANI3</b></p>`+subsTable(USER.id)+`<div class="no-print" style="margin-top:10px"><button class="btn" onclick="mySubsPdf()">📄 طباعة اشتراكاتي / إرسال PDF</button></div></div>`;return h;}
+ if(!isT()){h+=`<p>للدفع: كاش، أو كليك على <b>ALQUMANI3</b></p>`+subsTable(USER.id)+`<div class="no-print" style="margin-top:10px"><button class="btn" onclick="mySubsPdf()">📄 طباعة اشتراكاتي / إرسال PDF</button></div></div>`;return h;}
  h+=`<table><tr><th>العضو</th>${MONTHS.map((m,i)=>`<th>${i+1}</th>`).join('')}<th>المدفوع</th></tr>${S.members.filter(m=>!m.archived&&m.status==='active').map(m=>`<tr><td>${esc(m.name)}</td>${MONTHS.map((_,i)=>{const st=statusOf(m,y,i+1);return `<td>${st==='paid'?'✅':st==='prepaid'?'🔵':st==='late'?'🔴':'—'}</td>`;}).join('')}<td>${paidMonths(m.id,y).length}/12</td></tr>`).join('')}</table></div>`;
  h+=`<div class="card"><h2>تسجيل دفعة (أمين الصندوق فقط)</h2><div class="row"><div><label>العضو</label><select id="pm">${S.members.filter(m=>!m.archived).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div><div><label>شهر الاشتراك والسنة</label><select id="pmy">${(()=>{let o='';for(let y=2027;y<=2029;y++)for(let mo=1;mo<=12;mo++)o+=`<option value="${y}-${String(mo).padStart(2,'0')}" ${y===YEAR&&mo===1?'selected':''}>${MONTHS[mo-1]} ${y}</option>`;return o;})()}</select></div><div><label>الطريقة</label><select id="pmd"><option value="cash">كاش</option><option value="cliq">كليك</option></select></div><div><label>مرجع كليك</label><input id="pr" placeholder="CLQ-..."></div><div><label>التاريخ</label><input id="pd" type="date" value="2027-01-05"></div><div><label>الدفع عن</label><select id="pb"><option value="">نفس العضو</option>${S.members.filter(m=>!m.archived).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div></div><label><input type="checkbox" id="pa" style="width:auto"> دفع مقدم</label><br><button class="btn" onclick="addPay()">تسجيل الدفعة 5 د.أ — أمين الصندوق يؤكد الاستلام يدوياً</button><p><small>كليك وكاش لا يمكن التحقق منهما تلقائياً في الأردن — أمين الصندوق يؤكد الاستلام ويسجل المرجع والتاريخ.</small></p></div>`;
  h+=`<div class="card"><h2>سجل الدفعات</h2><table><tr><th>العضو</th><th>الشهر</th><th>المبلغ</th><th>الطريقة</th><th>التاريخ</th><th class="no-print"></th></tr>${S.payments.filter(p=>p.year===y).map(p=>`<tr><td>${esc(memberName(p.memberId))}</td><td>${MONTHS[p.month-1]}</td><td>${p.amount}</td><td>${p.method==='cliq'?'كليك '+(p.ref||''): 'كاش'}${p.advance?' (مقدم)':''}${p.paidBy!==p.memberId?' — دفع عنه '+esc(memberName(p.paidBy)):''}</td><td>${esc(p.date)}</td><td class="no-print"><button class="btn danger" onclick="delPay('${p.id}')">حذف</button></td></tr>`).join('')}</table></div>`;return h;}
